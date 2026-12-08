@@ -1,0 +1,435 @@
+/*
+  ------------------------------------------------------------------------------------------------
+    Next Report - Modern Report System
+  ------------------------------------------------------------------------------------------------
+  _   _ ________   _________ _____ ____  _____  ______ 
+ | \ | |  ____\ \ / /__   __/ ____/ __ \|  __ \|  ____|
+ |  \| | |__   \ V /   | | | |   | |  | | |__) | |__   
+ | . ` |  __|   > <    | | | |   | |  | |  _  /|  __|  
+ | |\  | |____ / . \   | | | |___| |__| | | \ \| |____ 
+ |_| \_|______/_/ \_\  |_|  \_____/\____/|_|  \_\______|                                                       
+                                                        
+  ------------------------------------------------------------------------------------------------
+    Created for Nextcore Studio by Junnho
+  ------------------------------------------------------------------------------------------------
+    
+    Author: Nextcore Studio
+    Copyright © 2026 Junnho. All rights reserved.
+    Copyright © 2026 Nextcore Studio. All rights reserved.
+    License: EULA (see LICENSE file)
+
+    Website: https://www.nextcorestudio.com/    
+    Documentation: https://www.nextcorestudio.com/docs/next-report/
+    Script Page: https://www.nextcorestudio.com/scripts/next-report/
+
+--------------------------------------------------------------------------------------------------
+*/
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+    direction: rtl;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] #app,
+html[dir="rtl"] .glass-panel,
+html[dir="rtl"] .rm-content,
+html[dir="rtl"] .modal-box {
+    text-align: right;
+}
+
+html[dir="rtl"] .glass-panel,
+html[dir="rtl"] .header,
+html[dir="rtl"] .header-right,
+html[dir="rtl"] .tab-bar,
+html[dir="rtl"] .main-content,
+html[dir="rtl"] .dashboard-grid,
+html[dir="rtl"] .card,
+html[dir="rtl"] .card-header,
+html[dir="rtl"] .admin-bar,
+html[dir="rtl"] .admin-nav,
+html[dir="rtl"] .actions-group,
+html[dir="rtl"] .set-wrap,
+html[dir="rtl"] .set-admin-row,
+html[dir="rtl"] .settings-row,
+html[dir="rtl"] .setting-item,
+html[dir="rtl"] .setting-info,
+html[dir="rtl"] .rules-section,
+html[dir="rtl"] .rules-header,
+html[dir="rtl"] .rules-actions,
+html[dir="rtl"] .rm-content,
+html[dir="rtl"] .rm-head,
+html[dir="rtl"] .rm-body,
+html[dir="rtl"] .rm-foot {
+    direction: rtl;
+}
+
+html[dir="rtl"] .header-brand,
+html[dir="rtl"] .rm-brand {
+    direction: ltr;
+}
+
+html[dir="rtl"] .nh-brand-text-stack,
+html[dir="rtl"] .rm-title,
+html[dir="rtl"] .rm-sub {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .meta-info,
+html[dir="rtl"] .rm-meta {
+    align-items: flex-start;
+}
+
+html[dir="rtl"] .title,
+html[dir="rtl"] .subtitle,
+html[dir="rtl"] .card-title,
+html[dir="rtl"] .dashboard-desc,
+html[dir="rtl"] .setting-label,
+html[dir="rtl"] .setting-desc,
+html[dir="rtl"] .form-label,
+html[dir="rtl"] .guideline-box,
+html[dir="rtl"] .guide-head,
+html[dir="rtl"] .guideline-text,
+html[dir="rtl"] .ticket-card,
+html[dir="rtl"] .chat-bubble,
+html[dir="rtl"] .chat-status-bar,
+html[dir="rtl"] .settings-note,
+html[dir="rtl"] .ext-unavail,
+html[dir="rtl"] .ext-upg-copy,
+html[dir="rtl"] .ext-upg-feat,
+html[dir="rtl"] .ext-upg-note,
+html[dir="rtl"] .hud-header-text,
+html[dir="rtl"] .hud-metric-item {
+    text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea,
+html[dir="rtl"] .form-input,
+html[dir="rtl"] .input-field,
+html[dir="rtl"] .setting-select {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .command-hint,
+html[dir="rtl"] .badge-version,
+html[dir="rtl"] .rm-hint,
+html[dir="rtl"] [data-ltr],
+html[dir="rtl"] #discord-webhook-input,
+html[dir="rtl"] #admin-groups-input,
+html[dir="rtl"] #extended-user-command,
+html[dir="rtl"] #extended-admin-command,
+html[dir="rtl"] #extended-logo-url,
+html[dir="rtl"] .command-chip,
+html[dir="rtl"] .cmd-edit-input,
+html[dir="rtl"] .cmd-code,
+html[dir="rtl"] .chat-link-inl,
+html[dir="rtl"] .chat-link-url {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] input[type="date"],
+html[dir="rtl"] input[type="time"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: right;
+}
+
+html[dir="rtl"] .tab-btn,
+html[dir="rtl"] .staffmode-btn,
+html[dir="rtl"] .action-btn,
+html[dir="rtl"] button,
+html[dir="rtl"] .sidebar-item,
+html[dir="rtl"] .chat-input-area,
+html[dir="rtl"] .chat-input-wrap,
+html[dir="rtl"] .chat-att,
+html[dir="rtl"] .ext-upg-foot {
+    direction: rtl;
+}
+
+html[dir="rtl"] .tab-bar .ext-upg-stat,
+html[dir="rtl"] .tab-bar .staffmode-btn {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .crt-view-grid,
+html[dir="rtl"] .list-view-grid,
+html[dir="rtl"] #view-extended .ext-view-grid {
+    direction: rtl;
+}
+
+html[dir="rtl"] .crt-view-grid {
+    padding-right: 0;
+    padding-left: 5px;
+}
+
+html[dir="rtl"] .guide-content {
+    padding-right: 0;
+    padding-left: 4px;
+}
+
+html[dir="rtl"] .form-footer,
+html[dir="rtl"] .set-acts,
+html[dir="rtl"] .wh-acts,
+html[dir="rtl"] .commands-list,
+html[dir="rtl"] .cmd-edit-list {
+    direction: rtl;
+}
+
+html[dir="rtl"] .crt-att-rmv {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .tkt-head-row,
+html[dir="rtl"] .ticket-meta-row,
+html[dir="rtl"] .msg-author,
+html[dir="rtl"] .rules-item-head,
+html[dir="rtl"] .section-header {
+    direction: rtl;
+}
+
+html[dir="rtl"] .ticket-author {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+html[dir="rtl"] .tkt-unread {
+    margin-right: 0;
+    margin-left: 6px;
+}
+
+html[dir="rtl"] .ticket-id,
+html[dir="rtl"] .msg-time {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .msg-time {
+    margin-left: 0;
+    margin-right: 6px;
+}
+
+html[dir="rtl"] .chat-messages,
+html[dir="rtl"] .rpt-chat,
+html[dir="rtl"] .chat-link-card,
+html[dir="rtl"] .chat-link-body,
+html[dir="rtl"] .chat-link-foot {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .rpt-chat {
+    padding-right: 20px;
+    padding-left: 20px;
+}
+
+html[dir="rtl"] .message-line.me {
+    justify-content: flex-start;
+}
+
+html[dir="rtl"] .message-line.them {
+    justify-content: flex-end;
+}
+
+html[dir="rtl"] .bub-wrap.me,
+html[dir="rtl"] .chat-bub-wrap.me,
+html[dir="rtl"] .chat-bub-anchor.me {
+    align-items: flex-start;
+}
+
+html[dir="rtl"] .bub-wrap.them,
+html[dir="rtl"] .chat-bub-wrap.them,
+html[dir="rtl"] .chat-bub-anchor.them {
+    align-items: flex-end;
+}
+
+html[dir="rtl"] .chat-link-meta,
+html[dir="rtl"] .chat-link-desc,
+html[dir="rtl"] .chat-link-host {
+    text-align: right;
+}
+
+html[dir="rtl"] .chat-tool-btn {
+    margin-right: 0;
+    margin-left: 4px;
+}
+
+html[dir="rtl"] .chat-att-ico {
+    margin-right: 0;
+    margin-left: 8px;
+}
+
+html[dir="rtl"] .chat-att-name {
+    margin-right: 0;
+    margin-left: 12px;
+}
+
+html[dir="rtl"] .chat-send .ph-paper-plane-tilt {
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] .card-title i,
+html[dir="rtl"] .set-note-ico {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+html[dir="rtl"] .wh-input .form-input {
+    padding-right: 16px;
+    padding-left: 52px;
+}
+
+html[dir="rtl"] .wh-acts {
+    right: auto;
+    left: 8px;
+}
+
+html[dir="rtl"] .switch,
+html[dir="rtl"] .slider {
+    direction: ltr;
+}
+
+html[dir="rtl"] .slider:before {
+    right: 2px;
+    left: auto;
+}
+
+html[dir="rtl"] input:checked + .slider:before {
+    transform: translateX(-18px);
+}
+
+html[dir="rtl"] #view-extended .card-sidebar,
+html[dir="rtl"] #view-extended .sidebar-menu,
+html[dir="rtl"] #view-extended .sidebar-item,
+html[dir="rtl"] #view-extended .card-content,
+html[dir="rtl"] #view-extended .content-section,
+html[dir="rtl"] #view-extended .section-header,
+html[dir="rtl"] #view-extended .ext-title-grid {
+    direction: rtl;
+}
+
+html[dir="rtl"] .ext-upg-ico {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+html[dir="rtl"] .ext-upg-btn .ph-arrow-up-right,
+html[dir="rtl"] .ph-caret-left,
+html[dir="rtl"] .ph-caret-right,
+html[dir="rtl"] .ph-arrow-left,
+html[dir="rtl"] .ph-arrow-right {
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] .modal-header,
+html[dir="rtl"] .modal-content,
+html[dir="rtl"] .modal-footer,
+html[dir="rtl"] .modal-box,
+html[dir="rtl"] .rm-head,
+html[dir="rtl"] .rm-body,
+html[dir="rtl"] .rm-foot {
+    direction: rtl;
+}
+
+html[dir="rtl"] .modal-foot {
+    text-align: left;
+}
+
+html[dir="rtl"] .viewer-close {
+    right: auto;
+    left: 30px;
+}
+
+html[dir="rtl"] .viewer-content,
+html[dir="rtl"] .img-viewer {
+    direction: ltr;
+}
+
+html[dir="rtl"] .empty-state,
+html[dir="rtl"] .empty-tkt-list,
+html[dir="rtl"] .conv-separator,
+html[dir="rtl"] .rm-confirm .rm-body {
+    text-align: center;
+}
+
+html[dir="rtl"] .priv-disc {
+    direction: rtl;
+    text-align: right;
+    align-self: flex-start;
+}
+
+html[dir="rtl"] .admin-hud,
+html[dir="rtl"] .hud-header,
+html[dir="rtl"] .hud-metrics {
+    direction: rtl;
+}
+
+html[dir="rtl"] .hud-icon {
+    margin-right: 0;
+    margin-left: -6px;
+}
+
+html[dir="rtl"] .nr-gif-panel,
+html[dir="rtl"] .nr-gif-header,
+html[dir="rtl"] .nr-gif-header-actions,
+html[dir="rtl"] .nr-gif-controls,
+html[dir="rtl"] .nr-gif-tabs,
+html[dir="rtl"] .nr-gif-types,
+html[dir="rtl"] .nr-gif-results,
+html[dir="rtl"] .nr-gif-status,
+html[dir="rtl"] .nr-gif-credit {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .nr-gif-controls {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+html[dir="rtl"] .nr-gif-close {
+    margin: 0;
+}
+
+html[dir="rtl"] .nr-gif-input input {
+    direction: rtl;
+    text-align: right;
+    padding-right: 12px;
+    padding-left: 42px;
+}
+
+html[dir="rtl"] .nr-gif-search-btn {
+    right: auto;
+    left: 5px;
+}
+
+html[dir="rtl"] .nr-gif-grid,
+html[dir="rtl"] .nr-gif-grid.categories,
+html[dir="rtl"] .nr-gif-grid:not(.categories) {
+    direction: rtl;
+}
+
+html[dir="rtl"] .reaction-picker {
+    direction: ltr;
+}
+
+html[dir="rtl"] .rm-hint,
+html[dir="rtl"] .command-hint,
+html[dir="rtl"] .badge-version {
+    letter-spacing: 0;
+}
+
+@media (max-width: 760px) {
+    html[dir="rtl"] .set-admin-row,
+    html[dir="rtl"] .settings-row {
+        direction: rtl;
+    }
+}

@@ -1,0 +1,1120 @@
+<!--
+  ------------------------------------------------------------------------------------------------
+    Next Report - Modern Report System
+  ------------------------------------------------------------------------------------------------
+  _   _ ________   _________ _____ ____  _____  ______ 
+ | \ | |  ____\ \ / /__   __/ ____/ __ \|  __ \|  ____|
+ |  \| | |__   \ V /   | | | |   | |  | | |__) | |__   
+ | . ` |  __|   > <    | | | |   | |  | |  _  /|  __|  
+ | |\  | |____ / . \   | | | |___| |__| | | \ \| |____ 
+ |_| \_|______/_/ \_\  |_|  \_____\____/|_|  \_\______|                                                       
+                                                       
+  ------------------------------------------------------------------------------------------------
+    Created for Nextcore Studio by Junnho
+  ------------------------------------------------------------------------------------------------
+    
+    Author: Nextcore Studio
+    Copyright © 2026 Junnho. All rights reserved.
+    Copyright © 2026 Nextcore Studio. All rights reserved.
+    License: EULA (see LICENSE file)
+
+    Website: https://www.nextcorestudio.com/    
+    Documentation: https://www.nextcorestudio.com/docs/next-report/
+    Script Page: https://www.nextcorestudio.com/scripts/next-report/
+
+--------------------------------------------------------------------------------------------------
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Report</title>
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="assets/elements/css/multimodal.css" />
+    <link rel="stylesheet" href="assets/elements/css/rtl.css" />
+    <script src="libs/jquery.min.js"></script>
+    <script defer src="assets/elements/js/multimodal.js"></script>
+    <script defer src="assets/elements/js/alt-mode.js"></script>
+    <script defer src="assets/elements/js/dropdown.js"></script>
+    <script defer src="script.js"></script>
+    <script defer src="assets/elements/js/chat.js"></script>
+    <script defer src="assets/elements/js/gif.js"></script>
+</head>
+
+<body>
+    <canvas id="screenshot-canvas" class="shot-canvas"></canvas>
+    <div id="nui-background" class="nui-background"></div>
+
+    <div id="app">
+        <div id="alt-mode-hint" data-translate="common.alt_mode_hint">Alt mode enabled: press your Alt key to exit.</div>
+        <div class="glass-panel">
+            <svg class="ext-lgt-rays" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <filter id="extended-ray-soft-edge" x="-40%" y="-40%" width="180%" height="180%"
+                        color-interpolation-filters="sRGB">
+                        <feGaussianBlur stdDeviation="1.8"></feGaussianBlur>
+                    </filter>
+                </defs>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 -55,100 -100,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 -20,100 -58,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 8,100 -23,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 27,100 5,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 46,100 24,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 66,100 43,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 100,100 63,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 145,100 96,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 64,100 52,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 82,100 68,100"></polygon>
+                <polygon class="ext-lgt-ray" points="104,-100 106,-100 112,100 86,100"></polygon>
+            </svg>
+            <div class="ext-lgt-overlay"></div>
+            <div class="ext-lgt-circles"></div>
+
+
+            <div class="header">
+                <div class="header-brand nh-brand-header-block">
+                    <img id="headerLogo" class="header-logo nh-brand-logo is-hidden" src="" alt="Next Report Logo">
+                    <div class="nh-brand-text-stack">
+                        <div class="title" id="viewNode"></div>
+                        <div class="subtitle" data-translate="common.subtitle_management">SUPPORT & MODERATION PANEL
+                        </div>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="meta-info">
+                        <div class="badge-version">v1.1.0</div>
+                        <div class="command-hint" data-translate="common.command_hint">/report</div>
+                    </div>
+                    <div class="nh-window-controls">
+                        <button class="close-btn" id="closeBtn" type="button" data-translate-title="common.close" title="Close">
+                            <i class="ph-bold ph-x"></i>
+                        </button>
+                        <button class="close-btn nh-minimize-btn" id="minimizeBtn" type="button" data-nh-target="#app > .glass-panel" data-translate-title="common.minimize" title="Minimize">
+                            <i class="ph-bold ph-caret-down nh-minimize-glyph"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="tab-bar">
+                <button type="button" class="tab-btn active" data-view="create" id="nav-create" data-translate="report.tab_create">
+                    <i class="ph ph-plus-circle tab-icon"></i> CREATE TICKET
+                </button>
+                <button type="button" class="tab-btn" data-view="my-tickets" id="nav-my-tickets">
+                    <i class="ph ph-list-bullets tab-icon"></i> <span data-translate="report.tab_my_tickets">MY TICKETS</span>
+                    <span id="badge-my-tickets" class="badge is-hidden">0</span>
+                </button>
+                <button type="button" class="tab-btn is-hidden" data-view="all-tickets" id="nav-all-tickets">
+                    <i class="ph ph-folder-open tab-icon"></i> <span data-translate="reports.tab_all_tickets">ALL
+                        TICKETS</span>
+                    <span id="badge-all-tickets" class="badge is-hidden">0</span>
+                </button>
+                <button type="button" class="tab-btn is-hidden" data-view="staff-chat" id="nav-staff-chat">
+                    <i class="ph ph-chats-circle tab-icon"></i> <span data-translate="reports.tab_staff_chat">Discussion Staff</span>
+                </button>
+                <button type="button" class="tab-btn is-hidden" data-view="extended" id="nav-extended">
+                    <i class="ph ph-crown-simple tab-icon"></i> <span data-translate="reports.extended_tab">EXTENDED</span>
+                </button>
+                <button type="button" class="tab-btn is-hidden" data-view="settings" id="nav-settings"
+                    data-translate="reports.tab_settings">
+                    <i class="ph ph-gear-six tab-icon"></i> SETTINGS
+                </button>
+                <button type="button" class="staffmode-btn is-hidden" id="nav-staffmode">
+                <i class="ph ph-shield-check tab-icon"></i> <span id="staffmode-label" data-translate="reports.extended_staff_mode_off">Staff Mode: Disabled</span>
+                </button>
+                <span id="extended-upgrade-nav-status" class="ext-upg-stat is-hidden"
+                    data-translate="reports.extended_upgrade_status">
+                    <span class="ext-upg-dot"></span>
+                    READY TO UNLOCK
+                </span>
+            </div>
+
+
+            <div class="main-content">
+
+                
+                <div class="tab-pane active" id="view-create">
+
+                    <div class="dashboard-grid crt-view-grid">
+
+
+                        <div class="crt-left-wrap create-column">
+
+                            <div class="card create-card" id="create-form-card">
+                                <div class="card-header">
+                                    <span class="card-title" data-translate="report.create_card_title">NEW SUPPORT TICKET</span>
+                                </div>
+                                <div class="card-content crt-form">
+                                    <p class="dashboard-desc" data-translate="report.create_desc">
+                                        Fill out the form below to submit your report. Our team will review it and get back to you as soon as possible.
+                                    </p>
+
+                                    <div class="form-subj">
+                                        <div class="setting-info">
+                                            <span class="setting-label"
+                                                data-translate="report.form_subject">What happened:</span>
+                                        </div>
+                                        <input type="text" class="form-input" id="create-subject"
+                                            placeholder="Bug, Question, Report player..."
+                                            data-translate-placeholder="report.form_subject_placeholder">
+                                    </div>
+
+                                    <div class="form-desc">
+                                        <div class="setting-info">
+                                            <span class="setting-label"
+                                                data-translate="report.form_description">Please provide a little more detail:</span>
+                                        </div>
+                                        <div class="desc-wrap form-input desc-layout">
+                                            <textarea id="create-message" placeholder="Explain details here..."
+                                                data-translate-placeholder="report.form_description_placeholder"></textarea>
+                                            <div class="priv-disc">
+                                                <i class="ph ph-lock"></i>
+                                                <span data-translate="report.privacy_disclaimer">Ne divulguez jamais
+                                                    d’informations ou d’images relevant de votre vie privée.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="create-attachment-preview" class="crt-att-prev"
+                                        role="status" hidden>
+                                        <i class="ph ph-image"></i>
+                                        <span id="create-attachment-name"></span>
+                                        <button type="button" id="create-attachment-remove"
+                                            class="crt-att-rmv"
+                                            data-translate-title="report.remove_screenshot"
+                                            title="Remove capture">
+                                            <i class="ph ph-x"></i>
+                                        </button>
+                                    </div>
+
+                                    <div class="form-footer">
+                                        <button type="button" class="action-btn" id="submit-ticket">
+                                            <i class="ph ph-monitor-arrow-up"></i>
+                                            <span data-translate="report.btn_submit">SUBMIT TICKET</span>
+                                        </button>
+                                        <button type="button" class="action-btn is-hidden" id="btn-take-screenshot">
+                                            <i class="ph ph-camera"></i>
+                                            <span data-translate="report.btn_screenshot">Capture</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="card guide-card">
+                            <div class="card-header">
+                                <span class="card-title"><span
+                                        id="guidelines-title-text" data-translate="report.guidelines_title"
+                                        class="break-word">GUIDELINES</span></span>
+                            </div>
+                            <div class="card-content guide-content">
+                                <p class="dashboard-desc guide-desc">
+                                    <span id="guidelines-desc-text" data-translate="report.guidelines_desc"
+                                        class="break-word">Please
+                                        follow these steps before submitting a ticket.</span>
+                                </p>
+
+                                <div id="guidelines-container" class="guidelines-list">
+                                </div>
+
+
+                                <div
+                                    class="guide-sec">
+                                    <div class="commands-title"
+                                        data-translate="report.commands_title">
+                                        COMMANDS</div>
+                                    <div id="commands-list-container" class="commands-list">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="tab-pane" id="view-list">
+                    <div class="dashboard-grid list-view-grid">
+
+
+                        <div class="card ticket-sidebar">
+                            <div class="card-header tkt-side-head">
+                                <span class="card-title" data-translate="common.tickets_title">TICKETS</span>
+                                <div class="search-wrapper">
+                                    <input type="text" placeholder="Search..." class="search-input"
+                                        id="ticket-search-input" data-translate-placeholder="common.search_placeholder">
+                                </div>
+                            </div>
+                            <div class="ticket-list tkt-wrap" id="ticket-list-container">
+
+                            </div>
+                        </div>
+
+
+                        <div class="card chat-card">
+
+
+                            <div id="admin-actions-bar" class="admin-actions">
+                                <div class="admin-bar">
+
+                                    <div class="admin-nav-left admin-nav">
+                                        <button type="button" class="action-btn admin-cat-item" data-category="teleport"
+                                            data-admin-category="teleport">
+                                            <i class="ph ph-map-pin"></i>
+                                            <span class="is-hidden"
+                                                data-translate="reports.action_cat_teleport">Teleport</span>
+                                        </button>
+                                        <button type="button" class="action-btn admin-cat-item" data-category="player"
+                                            data-admin-category="player">
+                                            <i class="ph ph-user-gear"></i>
+                                            <span class="is-hidden"
+                                                data-translate="reports.action_cat_players">Players</span>
+                                        </button>
+                                        <button type="button" class="action-btn admin-cat-item" data-category="mod"
+                                            data-admin-category="mod">
+                                            <i class="ph ph-gavel"></i>
+                                            <span class="is-hidden"
+                                                data-translate="reports.action_cat_moderation">Moderation</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="admin-nav-right">
+
+                                        <div class="actions-group mgmt-group active actions-tight">
+                                            <button type="button" class="action-btn compact-action" id="btn-claim"
+                                                data-translate="reports.action_claim">Prendre en charge</button>
+                                            <button type="button" class="action-btn compact-action" id="btn-close-ticket"
+                                                data-translate="reports.action_close">Clôturer</button>
+                                            <button type="button" class="action-btn compact-action is-hidden" id="btn-reopen-ticket"
+                                               
+                                                data-translate="reports.action_reopen">Rouvrir</button>
+                                            <button type="button" class="action-btn icon-btn" id="btn-delete-ticket"><i
+                                                    class="ph ph-trash"></i></button>
+                                        </div>
+
+
+                                        <div class="actions-group tp-group actions-tight">
+                                            <button type="button" class="action-btn icon-btn" data-admin-drawer-close="true"><i
+                                                    class="ph ph-caret-left"></i></button>
+                                            <button type="button" class="action-btn" id="btn-goto"
+                                                data-translate="reports.action_goto">Goto</button>
+                                            <button type="button" class="action-btn" id="btn-bring"
+                                                data-translate="reports.action_bring">Bring</button>
+                                            <button type="button" class="action-btn" id="btn-goto-ticket"
+                                                data-translate="reports.action_goto_creation">Pos. Ticket</button>
+                                        </div>
+
+                                        <div class="actions-group player-group actions-tight">
+                                            <button type="button" class="action-btn icon-btn" data-admin-drawer-close="true"><i
+                                                    class="ph ph-caret-left"></i></button>
+                                            <button type="button" class="action-btn" id="btn-revive"
+                                                data-translate="reports.action_revive">Revive</button>
+                                            <button type="button" class="action-btn" id="btn-heal"
+                                                data-translate="reports.action_heal">Heal</button>
+                                            <button type="button" class="action-btn" id="btn-freeze"
+                                                data-translate="reports.action_freeze">Freeze</button>
+                                        </div>
+
+                                        <div class="actions-group mod-group actions-tight">
+                                            <button type="button" class="action-btn icon-btn" data-admin-drawer-close="true"><i
+                                                    class="ph ph-caret-left"></i></button>
+                                            <button type="button" class="action-btn danger" id="btn-kick"
+                                                data-translate="reports.action_kick">Kick</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="chat-messages msgs-wrap" id="chat-messages">
+                                <div class="empty-state">
+                                    <i class="ph ph-chats-teardrop empty-icon"></i>
+                                    <p data-translate="common.select_ticket_to_view">Select a ticket to view conversation</p>
+                                </div>
+                            </div>
+
+
+                            <div id="chat-status-bar" class="chat-status-bar chat-stat is-hidden">
+                            </div>
+
+
+                            <div class="chat-input-area is-hidden" id="chat-input-area">
+
+                                <div id="chat-attachment-preview"
+                                    class="chat-att is-hidden">
+                                    <div class="chat-att-meta">
+                                        <i class="ph ph-image-square chat-att-ico"></i>
+                                        <span id="chat-attachment-name"
+                                            class="chat-att-name"></span>
+                                    </div>
+                                    <div id="chat-attachment-voice-player"
+                                        class="chat-att-voice"></div>
+                                    <button type="button" id="btn-send-chat-attachment"
+                                        class="chat-att-send" data-translate-title="common.send_attachment" title="Send attachment">
+                                        <i class="ph ph-arrow-up"></i>
+                                    </button>
+                                    <button type="button" id="btn-remove-chat-attachment"
+                                        class="chat-att-rmv" data-translate-title="common.remove_attachment" title="Remove attachment"><i
+                                            class="ph ph-trash"></i></button>
+                                </div>
+
+                                <div class="input-wrapper chat-input-wrap">
+
+                                    <button type="button" class="btn-icon-inline chat-tool-btn is-hidden" id="btn-chat-screenshot" data-translate-title="common.take_screenshot" title="Take Screenshot">
+                                        <i class="ph ph-camera"></i>
+                                    </button>
+
+                                    <button type="button" class="btn-icon-inline chat-tool-btn" id="btn-chat-gif" title="GIF">
+                                        <i class="ph ph-gif"></i>
+                                    </button>
+
+                                    <span id="chat-gif-placeholder" class="chat-tool-placeholder is-hidden">
+                                        <i class="ph ph-lock"></i>
+                                    </span>
+
+                                    <div
+                                        class="chat-tool-div">
+                                    </div>
+
+                                    <textarea class="input-field chat-input" id="chat-input" placeholder="Type a message..."
+                                        data-translate-placeholder="common.type_message_placeholder" rows="1"
+                                       ></textarea>
+                                    <button class="btn-icon-inline chat-tool-btn voice-rec-btn is-hidden" id="btn-chat-voice" data-translate-title="common.record_voice" title="Record voice" type="button">
+                                        <i class="ph ph-microphone"></i>
+                                    </button>
+                                    <button type="button" class="btn-send-inline chat-send" id="chat-send"
+                                       ><i
+                                            class="ph ph-paper-plane-tilt"></i></button>
+                                </div>
+                            </div>
+                            <div id="gif-picker" class="nr-gif-picker"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="tab-pane" id="view-staff-chat">
+                    <div class="card staff-chat-card">
+                        <div class="staff-msgs" id="staff-chat-messages">
+                            <div class="empty-state">
+                                <i class="ph ph-chats-teardrop empty-icon"></i>
+                                <p data-translate="common.no_messages">Aucun message pour le moment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="tab-pane" id="view-settings">
+                    <div class="set-wrap">
+                        <div class="setting-item lang-set">
+                            <div class="setting-info">
+                                <span class="setting-label" data-translate="reports.settings_language">LANGUAGE</span>
+                                <span class="setting-desc" data-translate="reports.settings_language_desc">Interface
+                                    language.</span>
+                            </div>
+                            <select id="language-select" class="setting-select">
+                                <option value="en">English</option>
+                                <option value="fr">Français</option>
+                                <option value="es">Español</option>
+                                <option value="de">Deutsch</option>
+                                <option value="pt">Português</option>
+                                <option value="pt-br">Português (Brasil)</option>
+                                <option value="ru">Русский</option>
+                                <option value="tr">Türkçe</option>
+                                <option value="th">ไทย</option>
+                                <option value="zh">中文</option>
+                                <option value="ja">日本語</option>
+                                <option value="ar">العربية</option>
+                                <option value="hi">हिन्दी</option>
+                                <option value="bn">বাংলা</option>
+                            </select>
+                        </div>
+
+                        <div class="set-admin-row">
+                        <div id="admin-webhook-setting" class="setting-item column is-hidden">
+                            <div class="setting-info">
+                                <span class="setting-label" data-translate="reports.webhook_label">DISCORD WEBHOOK</span>
+                                <span class="setting-desc wh-desc" data-translate="reports.webhook_desc">Global setting used for attachment uploads.</span>
+                            </div>
+                            <div class="wh-row">
+                                <div class="wh-input">
+                                    <input type="password" class="form-input" id="discord-webhook-input"
+                                        data-translate-placeholder="reports.webhook_placeholder"
+                                        placeholder="https://discord.com/api/webhooks/..." maxlength="512"
+                                        autocomplete="off" spellcheck="false">
+                                    <div class="wh-acts">
+                                    <button type="button" class="action-btn icon-btn wh-icon-btn" id="btn-toggle-webhook-visibility"
+                                            data-translate-title="reports.webhook_btn_show" title="Show webhook">
+                                            <i class="ph ph-eye"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="admin-groups-setting" class="setting-item column is-hidden">
+                            <div class="setting-info">
+                                <span class="setting-label" data-translate="reports.admin_groups_label">ADMIN GROUPS</span>
+                                <span class="setting-desc" data-translate="reports.admin_groups_desc">Groups separated by commas and allowed to access the staff menu.</span>
+                            </div>
+                            <div class="wh-row">
+                                <div class="wh-input">
+                                    <input type="text" class="form-input" id="admin-groups-input"
+                                        data-translate-placeholder="reports.admin_groups_placeholder"
+                                        placeholder="admin, god, support" maxlength="512" autocomplete="off"
+                                        spellcheck="false">
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+
+                        <div id="admin-keybind-mode-setting" class="setting-item is-hidden">
+                            <div class="setting-info">
+                                <span class="setting-label" data-translate="reports.settings_keybinds_mode_label">MENU KEYBIND MODE</span>
+                                <span class="setting-desc" data-translate="reports.settings_keybinds_mode_desc">Open the menus with customizable keybinds from the pause menu. Default: F9 for /report, F10 for /reports.</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-menu-keybinds-enabled">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div id="admin-keybind-options-group" class="set-opts is-hidden">
+                            <div id="admin-keybind-commands-setting" class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label" data-translate="reports.settings_keybinds_allow_commands_label">KEEP COMMANDS TOO</span>
+                                    <span class="setting-desc" data-translate="reports.settings_keybinds_allow_commands_desc">Keep /report and /reports available alongside the keybinds.</span>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="toggle-menu-keybinds-allow-commands">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <span class="setting-label" data-translate="reports.settings_show_hud">SHOW HUD</span>
+                                <span class="setting-desc" data-translate="reports.settings_show_hud_desc">Display
+                                    ticket stats on screen.</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="toggle-show-hud">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+
+                        <div class="settings-row">
+                            <div class="setting-item settings-column">
+                                <div class="setting-info">
+                                    <span class="setting-label" data-translate="reports.settings_hud_theme">HUD
+                                        THEME</span>
+                                    <span class="setting-desc" data-translate="reports.settings_hud_theme_desc">Select
+                                        HUD
+                                        visual style.</span>
+                                </div>
+                                <select id="select-hud-theme" class="setting-select">
+                                    <option value="modern" data-translate="reports.theme_modern">Modern</option>
+                                    <option value="heritage" data-translate="reports.theme_heritage">Heritage</option>
+                                </select>
+                            </div>
+
+                            <div class="setting-item settings-column">
+                                <div class="setting-info">
+                                    <span class="setting-label"
+                                        data-translate="reports.settings_hud_pos">POSITION</span>
+                                    <span class="setting-desc" data-translate="reports.settings_hud_pos_desc">Move or
+                                        reset
+                                        HUD position.</span>
+                                </div>
+                                <div class="set-acts">
+                                    <button type="button" class="action-btn" id="btn-move-hud"
+                                        data-translate="reports.btn_move_hud">MOVE</button>
+                                    <button type="button" class="action-btn" id="btn-reset-hud"
+                                        data-translate="reports.btn_reset_hud">RESET</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="admin-rules-setting" class="rules-section is-hidden">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <span class="setting-label" data-translate="reports.label_custom_texts">CUSTOM
+                                        TEXTS</span>
+                                    <span class="setting-desc" data-translate="reports.desc_custom_texts">Modify
+                                        dashboard text, rules & commands.</span>
+                                </div>
+                                        <button type="button" class="action-btn auto-width" id="btn-edit-rules" data-translate="reports.btn_edit_rules"
+                                   >EDIT RULES</button>
+                            </div>
+
+                            <div id="rules-editor-inline"
+                                class="rules-editor is-hidden">
+
+                                <div class="rules-field">
+                                    <label
+                                        class="form-label"
+                                        data-translate="reports.label_section_title">Section Title</label>
+                                    <input type="text" id="edit-rules-title" class="form-input" placeholder="GUIDELINES"
+                                        maxlength="25">
+                                </div>
+
+                                <div class="rules-field">
+                                    <label
+                                        class="form-label"
+                                        data-translate="reports.label_description">Description</label>
+                                    <textarea id="edit-rules-desc" class="form-input" rows="2"
+                                        placeholder="Description text..." maxlength="100"></textarea>
+                                </div>
+
+                                <div class="rules-block">
+                                    <div class="rules-header">
+                                        <label
+                                            class="form-label"
+                                            data-translate="report.commands_title">COMMANDS</label>
+                                            <button type="button" class="action-btn compact-add" id="btn-add-command" data-translate="reports.btn_add"
+                                           ><i class="ph ph-plus"></i>
+                                            ADD</button>
+                                    </div>
+                                    <div id="edit-commands-list" class="cmd-edit-list">
+                                    </div>
+                                </div>
+
+                                <div class="separator-line separator-line"
+                                   ></div>
+
+                                <div class="rules-block">
+                                    <label
+                                        class="form-label"
+                                        data-translate="reports.label_rules_list">Rules List</label>
+                                    <div id="rules-list-container"
+                                        class="rules-list">
+
+                                    </div>
+                                </div>
+                                <div
+                                    class="rules-actions">
+                                        <button type="button" class="action-btn danger outline-danger" id="btn-reset-rules"
+                                        data-translate="reports.btn_reset_default"
+                                       ><i
+                                            class="ph ph-arrow-counter-clockwise"></i> RESET TO DEFAULT</button>
+                                        <button type="button" class="action-btn primary" id="btn-save-rules"
+                                        data-translate="reports.btn_save_changes">SAVE CHANGES</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-note set-note">
+                            <i class="ph ph-info set-note-ico"></i>
+                            <span data-translate="reports.settings_note_global">Note : la langue et les textes
+                                personnalisés sont des paramètres globaux (affectent tout le serveur). Les options HUD
+                                n'affectent que vous.</span>
+                        </div>
+
+                        <div id="discord-admin-text" class="disc-admin">
+                            <p><span data-translate="reports.found_bug">Found a bug?</span> <a
+                                    href="https://discord.gg/DPQarEF65Y" target="_blank"
+                                    class="discord-link">https://discord.gg/DPQarEF65Y</a></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="view-extended">
+                    <div class="dashboard-grid ext-view-grid" id="extended-view-grid">
+                        <div class="card card-sidebar">
+                            <div class="card-header">
+                                <span class="card-title" data-translate="reports.extended_tab">EXTENDED</span>
+                                <div class="stat-ind"></div>
+                            </div>
+                            <div class="sidebar-menu">
+                                <div class="sidebar-item active" data-section="extended-branding">
+                                    <i class="ph ph-image-square"></i>
+                                    <span data-translate="reports.extended_branding">Branding</span>
+                                </div>
+                                <div class="sidebar-item" data-section="extended-personalization">
+                                    <i class="ph ph-sparkle"></i>
+                                    <span data-translate="reports.extended_personalization_section">Personalization</span>
+                                </div>
+                                <div class="sidebar-item" data-section="extended-commands">
+                                    <i class="ph ph-terminal-window"></i>
+                                    <span data-translate="reports.extended_commands_section">Commandes</span>
+                                </div>
+                                <div class="sidebar-item" data-section="extended-staff-mode">
+                                    <i class="ph ph-shield-check"></i>
+                                    <span data-translate="reports.extended_staff_mode_section">Mode Staff</span>
+                                </div>
+                                <div class="sidebar-item" data-section="extended-reactions">
+                                    <i class="ph ph-smiley"></i>
+                                    <span data-translate="reports.extended_reactions_section">Reactions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-content">
+                            <div id="extended-upgrade-panel" class="ext-upg-panel is-hidden">
+                                <div class="ext-upg-top">
+                                    <span class="ext-upg-badge" data-translate="reports.extended_upgrade_badge">
+                                        <i class="ph ph-crown-simple"></i>
+                                        PREMIUM ADD-ON
+                                    </span>
+                                </div>
+
+                                <div class="ext-upg-copy">
+                                    <div>
+                                        <p class="ext-upg-eyebrow" data-translate="reports.extended_upgrade_eyebrow">NEXT REPORT EXTENDED</p>
+                                        <h2 data-translate="reports.extended_upgrade_title">Make every report feel like your server.</h2>
+                                        <p class="ext-upg-desc" data-translate="reports.extended_upgrade_description">
+                                            Unlock the premium toolkit that gives your team more control, more identity
+                                            and a smoother support experience.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="ext-upg-feats">
+                                    <div class="ext-upg-feat">
+                                        <span class="ext-upg-ico"><i class="ph ph-paint-brush"></i></span>
+                                        <span>
+                                            <strong data-translate="reports.extended_upgrade_branding_title">Custom branding</strong>
+                                            <small data-translate="reports.extended_upgrade_branding_desc">Make the interface truly yours.</small>
+                                        </span>
+                                    </div>
+                                    <div class="ext-upg-feat">
+                                        <span class="ext-upg-ico"><i class="ph ph-terminal-window"></i></span>
+                                        <span>
+                                            <strong data-translate="reports.extended_upgrade_commands_title">Custom commands</strong>
+                                            <small data-translate="reports.extended_upgrade_commands_desc">Fit the workflow of your community.</small>
+                                        </span>
+                                    </div>
+                                    <div class="ext-upg-feat">
+                                        <span class="ext-upg-ico"><i class="ph ph-smiley"></i></span>
+                                        <span>
+                                            <strong data-translate="reports.extended_upgrade_reactions_title">Message reactions</strong>
+                                            <small data-translate="reports.extended_upgrade_reactions_desc">Keep communication quick and clear.</small>
+                                        </span>
+                                    </div>
+                                    <div class="ext-upg-feat">
+                                        <span class="ext-upg-ico"><i class="ph ph-sparkle"></i></span>
+                                        <span>
+                                            <strong data-translate="reports.extended_upgrade_staff_title">And much more</strong>
+                                            <small data-translate="reports.extended_upgrade_staff_desc">Enjoy exclusive features that evolve with every update.</small>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div class="ext-upg-foot">
+                                    <span class="ext-upg-note">
+                                        <i class="ph ph-check-circle"></i>
+                                        <span class="ext-upg-txt">
+                                            <span data-translate="reports.extended_upgrade_note">Built for server owners who want more control.</span>
+                                            <span class="ext-upg-priv"
+                                                data-translate="reports.extended_upgrade_privacy_note">Only you can see this message.</span>
+                                        </span>
+                                    </span>
+                                    <button type="button" id="extended-upgrade-btn" class="ext-upg-btn">
+                                        <span data-translate="reports.extended_upgrade_button">Explore Extended</span>
+                                        <i class="ph ph-arrow-up-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="content-section active" id="section-extended-branding">
+                                <div class="section-header">
+                                    <h3 data-translate="reports.extended_branding">Branding</h3>
+                                </div>
+
+                                <div id="extended-settings-group" class="extended-root is-hidden">
+                                    <div id="extended-unavailable" class="ext-unavail is-hidden"
+                                        data-translate="reports.extended_unavailable">
+                                        Next Report Extended is required to customize titles, logo, commands and staff mode.
+                                    </div>
+
+                                    <div id="extended-settings-form" class="settings-list is-hidden">
+                                        <div class="ext-title-grid">
+                                            <div class="setting-item column">
+                                                <div class="setting-info">
+                                                    <span class="setting-label"
+                                                        data-translate="reports.extended_user_title_label">Report menu
+                                                        title</span>
+                                                </div>
+                                                <input type="text" class="form-input extended-input"
+                                                    id="extended-user-title" maxlength="48" placeholder="Next.Report">
+                                                <span class="setting-desc"
+                                                    data-translate="reports.extended_user_title_desc">Displayed in user
+                                                    mode menu.</span>
+                                            </div>
+
+                                            <div class="setting-item column">
+                                                <div class="setting-info">
+                                                    <span class="setting-label"
+                                                        data-translate="reports.extended_admin_title_label">Reports menu
+                                                        title</span>
+                                                </div>
+                                                <input type="text" class="form-input extended-input"
+                                                    id="extended-admin-title" maxlength="48" placeholder="Next.Reports">
+                                                <span class="setting-desc"
+                                                    data-translate="reports.extended_admin_title_desc">Displayed in staff
+                                                    mode menu.</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <span class="setting-label"
+                                                    data-translate="reports.extended_logo_toggle_label">Header Logo</span>
+                                                <span class="setting-desc"
+                                                    data-translate="reports.extended_logo_toggle_desc">Show a custom logo in
+                                                    the menu header.</span>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="extended-logo-enabled">
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+
+                                        <div class="setting-item column" id="extended-logo-settings">
+                                            <div class="setting-info">
+                                                <span class="setting-label"
+                                                    data-translate="reports.extended_logo_url_label">Logo URL</span>
+                                                <span class="setting-desc"
+                                                    data-translate="reports.extended_logo_url_desc">Paste an image URL
+                                                    only.</span>
+                                            </div>
+                                            <input type="text" class="form-input extended-input" id="extended-logo-url"
+                                                maxlength="2048" placeholder="https://example.com/logo.png">
+                                            <div class="ext-logo-acts">
+                                                <button type="button" id="extended-logo-reset-btn"
+                                                    class="ext-logo-btn secondary"
+                                                    data-translate="reports.extended_logo_reset_btn">Default logo</button>
+                                            </div>
+                                            <div class="ext-logo-prev">
+                                                <img id="extended-logo-preview" alt="Logo preview">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content-section" id="section-extended-personalization">
+                                <div class="section-header">
+                                    <h3 data-translate="reports.extended_personalization_title">PERSONALIZATION</h3>
+                                </div>
+
+                                <div id="extended-personalization-settings-group" class="extended-root is-hidden">
+                                    <div id="extended-personalization-unavailable" class="ext-unavail is-hidden"
+                                        data-translate="reports.extended_unavailable">
+                                        Next Report Extended is required to customize titles, logo, commands and staff mode.
+                                    </div>
+
+                                    <div id="extended-personalization-settings-form"
+                                        class="ext-pers-form is-hidden">
+                                        <div class="ext-bg-intro">
+                                            <span class="setting-label" data-translate="reports.extended_background_label">Animated background</span>
+                                            <span class="setting-desc" data-translate="reports.extended_background_help">Choose a premium animated atmosphere for the Next Report interface.</span>
+                                        </div>
+
+                                        <div class="ext-bg-grid" role="radiogroup">
+                                            <label class="ext-bg-card" data-background-style="aurora">
+                                                <input type="radio" name="extended-background-style" value="aurora">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Onyx</strong><small data-translate="reports.extended_background_aurora">Original Next Report theme</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="constellation">
+                                                <input type="radio" name="extended-background-style" value="constellation">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Signal Particles</strong><small data-translate="reports.extended_background_constellation">Predictive blue particle field</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="silk">
+                                                <input type="radio" name="extended-background-style" value="silk">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Crimson Silk</strong><small data-translate="reports.extended_background_silk">Cinematic folds of light</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="prism">
+                                                <input type="radio" name="extended-background-style" value="prism">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Dark Prism</strong><small data-translate="reports.extended_background_prism">Black stone and grazing light</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="halo">
+                                                <input type="radio" name="extended-background-style" value="halo">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Pixel Halo</strong><small data-translate="reports.extended_background_halo">Deep pixel starfield</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="crystal">
+                                                <input type="radio" name="extended-background-style" value="crystal">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Crystal Flow</strong><small data-translate="reports.extended_background_crystal">Slow refracted caustics</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="solar">
+                                                <input type="radio" name="extended-background-style" value="solar">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Digital Solar</strong><small data-translate="reports.extended_background_solar">Indigo digital anomaly</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="chrome">
+                                                <input type="radio" name="extended-background-style" value="chrome">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Liquid Chrome</strong><small data-translate="reports.extended_background_chrome">Flowing metallic reflections</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="rain">
+                                                <input type="radio" name="extended-background-style" value="rain">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Emerald Horizon</strong><small data-translate="reports.extended_background_rain">Organic emerald horizon glow</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                            <label class="ext-bg-card" data-background-style="zen">
+                                                <input type="radio" name="extended-background-style" value="zen">
+                                                <span class="ext-bg-prev"></span>
+                                                <span class="ext-bg-meta"><strong>Zen Garden</strong><small data-translate="reports.extended_background_zen">Quiet moving contours</small></span>
+                                                <i class="ph ph-check-circle"></i>
+                                            </label>
+                                        </div>
+
+                                        <div class="setting-item ext-bg-mono">
+                                            <div class="setting-info">
+                                                <span class="setting-label" data-translate="reports.extended_background_monochrome_label">Black and white themes</span>
+                                                <span class="setting-desc" data-translate="reports.extended_background_monochrome_help">Displays every background in monochrome while preserving its lighting and depth.</span>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="extended-background-monochrome">
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                        <div class="setting-item ext-bg-mono">
+                                            <div class="setting-info">
+                                                <span class="setting-label" data-translate="reports.extended_background_transparency_label">Transparent interface elements</span>
+                                                <span class="setting-desc" data-translate="reports.extended_background_transparency_help">Reduces main and secondary block opacity to reveal more of the selected background.</span>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="extended-background-transparency" checked>
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="content-section" id="section-extended-commands">
+                                <div class="section-header">
+                                    <h3 data-translate="reports.extended_commands_section_title">COMMANDES</h3>
+                                </div>
+
+                                <div id="extended-commands-settings-group" class="extended-root is-hidden">
+                                    <div id="extended-commands-unavailable" class="ext-unavail is-hidden"
+                                        data-translate="reports.extended_unavailable">
+                                        Next Report Extended is required to customize titles, logo, commands and staff mode.
+                                    </div>
+
+                                    <div id="extended-commands-settings-form" class="settings-list is-hidden">
+                                        <div class="ext-title-grid">
+                                            <div class="setting-item column">
+                                                <div class="setting-info">
+                                                    <span class="setting-label"
+                                                        data-translate="reports.extended_user_command_label">Commande
+                                                        joueur</span>
+                                                    <span class="setting-desc"
+                                                        data-translate="reports.extended_user_command_desc">Commande du
+                                                        menu joueur (sans /).</span>
+                                                </div>
+                                                <input type="text" class="form-input extended-input"
+                                                    id="extended-user-command" maxlength="32" placeholder="report">
+                                            </div>
+
+                                            <div class="setting-item column">
+                                                <div class="setting-info">
+                                                    <span class="setting-label"
+                                                        data-translate="reports.extended_admin_command_label">Commande
+                                                        admin</span>
+                                                    <span class="setting-desc"
+                                                        data-translate="reports.extended_admin_command_desc">Commande du
+                                                        menu staff (sans /).</span>
+                                                </div>
+                                                <input type="text" class="form-input extended-input"
+                                                    id="extended-admin-command" maxlength="32" placeholder="reports">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content-section" id="section-extended-staff-mode">
+                                <div class="section-header">
+                                    <h3 data-translate="reports.extended_staff_mode_section_title">STAFF MODE</h3>
+                                </div>
+
+                                <div id="extended-staff-settings-group" class="extended-root is-hidden">
+                                    <div id="extended-staff-unavailable" class="ext-unavail is-hidden"
+                                        data-translate="reports.extended_unavailable">
+                                        Next Report Extended is required to customize titles, logo, commands and staff mode.
+                                    </div>
+
+                                    <div id="extended-staff-settings-form" class="settings-list is-hidden">
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <span class="setting-label"
+                                                    data-translate="reports.extended_staff_feature_label">Staff Mode
+                                                    Feature</span>
+                                                <span class="setting-desc"
+                                                    data-translate="reports.extended_staff_feature_desc">Allow staff members
+                                                    to enable or disable Staff Mode.</span>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="extended-staff-mode-available">
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="content-section" id="section-extended-reactions">
+                                <div class="section-header">
+                                    <h3 data-translate="reports.extended_reactions_section_title">REACTIONS</h3>
+                                </div>
+
+                                <div id="extended-reactions-settings-group" class="extended-root is-hidden">
+                                    <div id="extended-reactions-unavailable" class="ext-unavail is-hidden"
+                                        data-translate="reports.extended_unavailable">
+                                        Next Report Extended is required to customize titles, logo, commands and staff mode.
+                                    </div>
+
+                                    <div id="extended-reactions-settings-form" class="settings-list is-hidden">
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <span class="setting-label" data-translate="reports.extended_reactions_feature_label">Reaction System</span>
+                                                <span class="setting-desc" data-translate="reports.extended_reactions_feature_desc">Enable or disable message reactions globally.</span>
+                                            </div>
+                                            <label class="switch">
+                                                <input type="checkbox" id="extended-reactions-available">
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                        <div class="setting-item">
+                                            <div class="setting-info">
+                                                <span class="setting-label" data-translate="reports.extended_reactions_style_label">Reaction Style</span>
+                                                <span class="setting-desc" data-translate="reports.extended_reactions_style_desc">Choose between icon packs and emojis for reactions.</span>
+                                            </div>
+                                            <select id="extended-reaction-style" class="setting-select">
+                                                <option value="emoji" data-translate="reports.extended_reactions_style_emojis">Emojis</option>
+                                                <option value="icon" data-translate="reports.extended_reactions_style_icons">Icon Pack 1</option>
+                                                <option value="fontawesome" data-translate="reports.extended_reactions_style_fontawesome">Icon Pack 2</option>
+                                                <option value="fontawesome_regular" data-translate="reports.extended_reactions_style_fontawesome_regular">Icon Pack 3</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-box glass-panel modal-box-lay">
+            <div class="modal-header modal-head">
+                <span class="modal-title modal-title-txt" id="modal-title"
+                    data-translate="common.modal_attention"><i class="ph ph-info"></i>
+                    ATTENTION</span>
+                <button type="button" class="modal-close modal-close-btn" id="modal-close-x"
+                   >✖</button>
+            </div>
+            <div class="modal-content">
+                <p id="modal-msg" class="modal-msg modal-message"
+                   >Message goes here.</p>
+                <div class="modal-footer modal-foot">
+                    <button type="button" class="action-btn primary" id="modal-btn-action"
+                        data-translate="common.modal_btn_understood">UNDERSTOOD</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="report-confirmation-modal" class="report-modal hidden">
+        <div class="rm-overlay"></div>
+        <div class="rm-content">
+            <div class="rm-head">
+                <div class="header-brand rm-brand">
+                    <img id="report-modal-logo" class="header-logo nh-brand-logo is-hidden" src="" alt="Next Report Logo">
+                    <div class="nh-brand-text-stack">
+                        <div id="report-modal-brand-title" class="title rm-title">NEXT<span class="square-dot"></span>REPORT</div>
+                        <div id="report-modal-subtitle" class="subtitle rm-sub"></div>
+                    </div>
+                </div>
+                <div class="header-right rm-head-right">
+                    <div class="meta-info rm-meta">
+                        <div class="badge-version rm-ver">v1.2.1</div>
+                        <div class="command-hint rm-hint" id="report-modal-hint">/reports</div>
+                    </div>
+                    <button type="button" class="close-btn rm-close" id="report-modal-close" data-translate-title="common.close" title="Close">&#10006;</button>
+                </div>
+            </div>
+            <div class="rm-body"></div>
+            <div class="rm-foot"></div>
+        </div>
+    </div>
+
+
+    <div id="image-viewer" class="img-viewer">
+        <button type="button" class="viewer-close" id="viewer-close">✕</button>
+        <div class="viewer-content">
+            <img id="full-image" src="" alt="Full View">
+        </div>
+    </div>
+
+
+    <div id="admin-hud" class="admin-hud is-hidden">
+        <div class="hud-header">
+            <div class="hud-header-text">
+                <span class="hud-label" data-translate="hud.support_monitor">SUPPORT MONITOR</span>
+                <span class="hud-main-title" data-translate="hud.ticket_status">TICKET STATUS</span>
+            </div>
+            <div class="hud-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    class="hud-icon-svg">
+                    <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                    <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+                    <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                </svg>
+            </div>
+        </div>
+        <div class="hud-metrics">
+            <div class="hud-metric-item">
+                <span class="hud-lbl" data-translate="hud.total">TOTAL</span>
+                <span id="hud-val-total" class="hud-val">0</span>
+            </div>
+            <div class="hud-metric-div"></div>
+            <div class="hud-metric-item">
+                <span class="hud-lbl" data-translate="hud.inprogress">IN PROGRESS</span>
+                <span id="hud-val-inprogress" class="hud-val warning">0</span>
+            </div>
+            <div class="hud-metric-div"></div>
+            <div class="hud-metric-item">
+                <span class="hud-lbl" data-translate="hud.waiting">WAITING</span>
+                <span id="hud-val-waiting" class="hud-val danger">0</span>
+            </div>
+        </div>
+        <div class="hud-scan-line"></div>
+    </div>
+
+
+
+
+</body>
+
+
+</html>
