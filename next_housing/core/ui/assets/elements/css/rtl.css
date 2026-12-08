@@ -1,0 +1,933 @@
+/*
+  ------------------------------------------------------------------------------------------------
+    Next Housing - Complete housing system
+  ------------------------------------------------------------------------------------------------
+  _   _ ________   _________ _____ ____  _____  ______ 
+ | \ | |  ____\ \ / /__   __/ ____/ __ \|  __ \|  ____|
+ |  \| | |__   \ V /   | | | |   | |  | | |__) | |__   
+ | . ` |  __|   > <    | | | |   | |  | |  _  /|  __|  
+ | |\  | |____ / . \   | | | |___| |__| | | \ \| |____ 
+ |_| \_|______/_/ \_\  |_|  \_____\____/|_|  \_\______|                                                       
+                                                       
+  ------------------------------------------------------------------------------------------------
+    Created for Nextcore Studio by Junnho
+  ------------------------------------------------------------------------------------------------
+    
+    Author: Nextcore Studio
+    Copyright © 2026 Junnho. All rights reserved.
+    Copyright © 2026 Nextcore Studio. All rights reserved.
+    License: EULA (see LICENSE file)
+    
+    Website: https://www.nextcorestudio.com/
+    Documentation: https://www.nextcorestudio.com/docs/next-housing/
+    Script Page: https://www.nextcorestudio.com/scripts/next-housing/
+
+--------------------------------------------------------------------------------------------------
+*/
+html[dir="rtl"],
+html[dir="rtl"] body {
+    direction: rtl;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] .container,
+html[dir="rtl"] .job-container,
+html[dir="rtl"] .garage-container,
+html[dir="rtl"] .pap-interface,
+html[dir="rtl"] .wardrobe-container,
+html[dir="rtl"] .pap-modal-content,
+html[dir="rtl"] .modal-container {
+    text-align: right;
+}
+
+html[dir="rtl"] .header,
+html[dir="rtl"] .job-header,
+html[dir="rtl"] .pap-header,
+html[dir="rtl"] .garage-header,
+html[dir="rtl"] .wardrobe-header,
+html[dir="rtl"] .header-right,
+html[dir="rtl"] .tab-bar,
+html[dir="rtl"] .job-tabs,
+html[dir="rtl"] .pap-tabs,
+html[dir="rtl"] .wardrobe-navigation,
+html[dir="rtl"] .card-header,
+html[dir="rtl"] .section-header,
+html[dir="rtl"] .job-houses-layout,
+html[dir="rtl"] .dashboard-grid,
+html[dir="rtl"] .manage-grid,
+html[dir="rtl"] .job-dashboard-grid,
+html[dir="rtl"] .pap-property-header,
+html[dir="rtl"] .pap-listing-header,
+html[dir="rtl"] .garage-card-header {
+    direction: rtl;
+}
+
+html[dir="rtl"] .title,
+html[dir="rtl"] .job-title,
+html[dir="rtl"] .pap-title,
+html[dir="rtl"] .subtitle,
+html[dir="rtl"] .pap-subtitle,
+html[dir="rtl"] .section-header h3,
+html[dir="rtl"] .card-header h4,
+html[dir="rtl"] .job-houses-sidebar-title,
+html[dir="rtl"] .job-house-filter-btn,
+html[dir="rtl"] .job-house-filter-btn span,
+html[dir="rtl"] .house-info-label,
+html[dir="rtl"] .house-info-value,
+html[dir="rtl"] .info-label,
+html[dir="rtl"] .info-value,
+html[dir="rtl"] .setting-label,
+html[dir="rtl"] .setting-desc,
+html[dir="rtl"] .form-hint,
+html[dir="rtl"] .pap-info-label,
+html[dir="rtl"] .pap-info-value,
+html[dir="rtl"] .pap-listing-description,
+html[dir="rtl"] .pap-contract-info,
+html[dir="rtl"] .pap-chat-content,
+html[dir="rtl"] .pap-chat-meta,
+html[dir="rtl"] .pap-chat-input,
+html[dir="rtl"] .modal-label,
+html[dir="rtl"] .modal-content,
+html[dir="rtl"] .modal-form-group,
+html[dir="rtl"] .pap-form-group,
+html[dir="rtl"] .pap-form-control,
+html[dir="rtl"] .pap-prompt-label,
+html[dir="rtl"] .contract-paper,
+html[dir="rtl"] .contract-section,
+html[dir="rtl"] .help-text {
+    text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea,
+html[dir="rtl"] .form-input,
+html[dir="rtl"] .modal-input,
+html[dir="rtl"] .pap-form-input,
+html[dir="rtl"] .pap-form-control,
+html[dir="rtl"] .pap-chat-input,
+html[dir="rtl"] .custom-dropdown-trigger,
+html[dir="rtl"] .custom-dropdown-option {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] button,
+html[dir="rtl"] .action-btn,
+html[dir="rtl"] .pap-btn,
+html[dir="rtl"] .job-alert-close-btn,
+html[dir="rtl"] .close-btn,
+html[dir="rtl"] .pap-close-btn,
+html[dir="rtl"] .modal-close-btn {
+    direction: rtl;
+}
+
+html[dir="rtl"] .list-mode-toggle,
+html[dir="rtl"] .refresh-btn-tab,
+html[dir="rtl"] .pap-tabs-tools,
+html[dir="rtl"] .wardrobe-tabs-tools {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .job-houses-main .houses-list-container,
+html[dir="rtl"] .garage-vehicles-scroll,
+html[dir="rtl"] .job-contracts-main .contracts-container,
+html[dir="rtl"] .pap-list-container,
+html[dir="rtl"] .wardrobe-content {
+    padding-right: 0;
+    padding-left: 4px;
+}
+
+html[dir="rtl"] #pap-tab-my-properties .job-houses-main,
+html[dir="rtl"] #pap-tab-listings .job-houses-main {
+    padding-left: 0;
+    padding-right: 18px;
+}
+
+html[dir="rtl"] #pap-tab-my-properties .job-houses-main-header,
+html[dir="rtl"] #pap-tab-listings .job-houses-main-header {
+    margin-left: 22px;
+    margin-right: 0;
+}
+
+html[dir="rtl"] #pap-tab-listings .job-houses-search {
+    margin: 0 4px 12px 22px;
+}
+
+html[dir="rtl"] #pap-tab-my-properties .houses-list-container,
+html[dir="rtl"] #pap-tab-listings #pap-listings-unified {
+    padding-left: 22px;
+    padding-right: 0;
+}
+
+html[dir="rtl"] .job-house-filter-btn,
+html[dir="rtl"] .sidebar-item,
+html[dir="rtl"] .custom-dropdown-trigger,
+html[dir="rtl"] .custom-dropdown-option,
+html[dir="rtl"] .job-contracts-toolbar,
+html[dir="rtl"] .pap-listings-toolbar,
+html[dir="rtl"] .pap-listings-toolbar-controls {
+    direction: rtl;
+}
+
+html[dir="rtl"] .custom-dropdown-list {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .custom-dropdown-arrow {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .setting-select,
+html[dir="rtl"] select {
+    padding-right: 12px;
+    padding-left: 32px;
+    background-position: left 8px center;
+}
+
+html[dir="rtl"] .slider:before {
+    left: auto;
+    right: 2px;
+}
+
+html[dir="rtl"] input:checked + .slider:before {
+    transform: translateX(-18px);
+}
+
+html[dir="rtl"] .job-houses-sidebar,
+html[dir="rtl"] .job-houses-main,
+html[dir="rtl"] .job-contracts-main {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .pap-modal-header,
+html[dir="rtl"] .pap-modal-body,
+html[dir="rtl"] .pap-modal-footer,
+html[dir="rtl"] .modal-header,
+html[dir="rtl"] .modal-footer,
+html[dir="rtl"] .contract-header,
+html[dir="rtl"] .contract-footer,
+html[dir="rtl"] .buttons-container {
+    direction: rtl;
+}
+
+html[dir="rtl"] .pap-modal-content .multimodal-context-nav-real .multimodal-nav-back-btn {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .pap-chat-layout,
+html[dir="rtl"] .pap-chat-messages,
+html[dir="rtl"] .pap-chat-input-shell,
+html[dir="rtl"] .pap-chat-bubble {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .pap-chat-bubble.me {
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 2px;
+}
+
+html[dir="rtl"] .pap-chat-bubble.them {
+    border-bottom-right-radius: 2px;
+    border-bottom-left-radius: 12px;
+}
+
+html[dir="rtl"] .job-house-filter-btn,
+html[dir="rtl"] .job-contracts-main .custom-dropdown.contract-inline-dropdown,
+html[dir="rtl"] .job-contracts-main .custom-dropdown.contract-inline-dropdown .custom-dropdown-trigger,
+html[dir="rtl"] .job-contracts-main .custom-dropdown.contract-inline-dropdown .custom-dropdown-trigger-text,
+html[dir="rtl"] .custom-dropdown-list.contract-inline-dropdown-list .custom-dropdown-option {
+    text-align: right;
+}
+
+html[dir="rtl"] .job-contracts-main .custom-dropdown.contract-inline-dropdown .custom-dropdown-trigger,
+html[dir="rtl"] .job-contracts-main .contract-inline-edit-select {
+    padding-right: 8px;
+    padding-left: 30px;
+    direction: rtl;
+}
+
+html[dir="rtl"] .modal-detail-row.pap-warning {
+    border-left: none;
+    border-right: 4px solid #ffc107;
+    padding-left: 0;
+    padding-right: 10px;
+}
+
+html[dir="rtl"] .command-hint,
+html[dir="rtl"] .badge-version,
+html[dir="rtl"] .ltr,
+html[dir="rtl"] [dir="ltr"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+html[dir="rtl"] #edit-owner-btn,
+html[dir="rtl"] #edit-price-btn {
+    left: 16px;
+    right: auto;
+}
+
+html[dir="rtl"] .info-item[style*="padding-right"] {
+    padding-right: 0 !important;
+    padding-left: 48px !important;
+}
+
+html[dir="rtl"] #delete-btn {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .lock-toggle-btn {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .lock-toggle-btn {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] #preview-container {
+    right: auto;
+    left: 24px;
+}
+
+html[dir="rtl"] #close {
+    float: left;
+}
+
+html[dir="rtl"] .delete-image-btn {
+    right: auto;
+    left: 4px;
+}
+
+html[dir="rtl"] .lightbox-close {
+    right: auto;
+    left: 32px;
+}
+
+html[dir="rtl"] .lightbox-prev {
+    left: auto;
+    right: 32px;
+}
+
+html[dir="rtl"] .lightbox-next {
+    right: auto;
+    left: 32px;
+}
+
+html[dir="rtl"] .pap-listing-card .house-status[style*="margin-left"],
+html[dir="rtl"] .pap-property-card .house-status[style*="margin-left"] {
+    margin-left: 0 !important;
+    margin-right: 5px !important;
+}
+
+html[dir="rtl"] .ph-arrow-right,
+html[dir="rtl"] .ph-arrow-left,
+html[dir="rtl"] .ph-arrow-circle-right,
+html[dir="rtl"] .ph-arrow-circle-left,
+html[dir="rtl"] .ph-caret-right,
+html[dir="rtl"] .ph-caret-left,
+html[dir="rtl"] .ph-caret-double-right,
+html[dir="rtl"] .ph-caret-double-left {
+    transform: scaleX(-1);
+}
+
+html[dir="rtl"] .subtitle,
+html[dir="rtl"] .pap-subtitle,
+html[dir="rtl"] .tab-btn,
+html[dir="rtl"] .job-tab-btn,
+html[dir="rtl"] .pap-tab-btn,
+html[dir="rtl"] .wardrobe-nav-item,
+html[dir="rtl"] .job-houses-sidebar-title,
+html[dir="rtl"] .pap-chat-sender {
+    letter-spacing: 0;
+}
+
+html[dir="rtl"] .sidebar-item.active {
+    border-right: none;
+    border-left: none;
+}
+
+html[dir="rtl"] .job-alert,
+html[dir="rtl"] .pap-warning {
+    border-left: none;
+    border-right: 4px solid currentColor;
+}
+
+@media (max-width: 768px) {
+    html[dir="rtl"] .job-houses-sidebar-menu,
+    html[dir="rtl"] .wardrobe-navigation,
+    html[dir="rtl"] .tab-bar,
+    html[dir="rtl"] .job-tabs,
+    html[dir="rtl"] .pap-tabs {
+        direction: rtl;
+    }
+}
+
+html[dir="rtl"] .job-houses-main .houses-list-container,
+html[dir="rtl"] .houses-list-container,
+html[dir="rtl"] .unpaid-container,
+html[dir="rtl"] .keys-modal-list,
+html[dir="rtl"] .garage-vehicles-scroll,
+html[dir="rtl"] .job-contracts-main .contract-list-mode,
+html[dir="rtl"] .job-contracts-main .contract-sheet-body,
+html[dir="rtl"] .pap-list-container,
+html[dir="rtl"] #pap-tab-contracts #pap-management-unified,
+html[dir="rtl"] .pap-modal-body,
+html[dir="rtl"] .pap-modal-content.house-details-modal .agency-house-details-main-block,
+html[dir="rtl"] .create-form,
+html[dir="rtl"] #tab-create #section-create-main .create-settings-list,
+html[dir="rtl"] .custom-dropdown-list,
+html[dir="rtl"] .pap-chat-messages,
+html[dir="rtl"] .wardrobe-content,
+html[dir="rtl"] .player-contract-interface .contract-paper,
+html[dir="rtl"] .pap-contract-interface .pap-contract-paper {
+    direction: ltr;
+}
+
+html[dir="rtl"] .job-houses-main .houses-list-container > *,
+html[dir="rtl"] .houses-list-container > *,
+html[dir="rtl"] .unpaid-container > *,
+html[dir="rtl"] .keys-modal-list > *,
+html[dir="rtl"] .garage-vehicles-scroll > *,
+html[dir="rtl"] .job-contracts-main .contract-list-mode > *,
+html[dir="rtl"] .job-contracts-main .contract-sheet-body > *,
+html[dir="rtl"] .pap-list-container > *,
+html[dir="rtl"] #pap-tab-contracts #pap-management-unified > *,
+html[dir="rtl"] .pap-modal-body > *,
+html[dir="rtl"] .pap-modal-content.house-details-modal .agency-house-details-main-block > *,
+html[dir="rtl"] .create-form > *,
+html[dir="rtl"] #tab-create #section-create-main .create-settings-list > *,
+html[dir="rtl"] .custom-dropdown-list > *,
+html[dir="rtl"] .pap-chat-messages > *,
+html[dir="rtl"] .wardrobe-content > *,
+html[dir="rtl"] .player-contract-interface .contract-paper > *,
+html[dir="rtl"] .pap-contract-interface .pap-contract-paper > * {
+    direction: rtl;
+}
+
+html[dir="rtl"] .job-houses-main .houses-list-container,
+html[dir="rtl"] .houses-list-container,
+html[dir="rtl"] .garage-vehicles-scroll,
+html[dir="rtl"] .pap-list-container,
+html[dir="rtl"] .wardrobe-content {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+html[dir="rtl"] #tab-edit.active .create-form,
+html[dir="rtl"] #tab-agency .card.card-content,
+html[dir="rtl"] #tab-settings .card.card-content,
+html[dir="rtl"] #tab-furniture .card.card-content,
+html[dir="rtl"] #tab-shells .card.card-content,
+html[dir="rtl"] #tab-extended .card.card-content,
+html[dir="rtl"] #tab-agency .card.card-sidebar .sidebar-menu,
+html[dir="rtl"] #tab-settings .card.card-sidebar .sidebar-menu,
+html[dir="rtl"] #tab-furniture .card.card-sidebar .sidebar-menu,
+html[dir="rtl"] #tab-shells .card.card-sidebar .sidebar-menu,
+html[dir="rtl"] #tab-extended .card.card-sidebar .sidebar-menu,
+html[dir="rtl"] #tab-create #section-create-main > .create-settings-list {
+    direction: ltr;
+}
+
+html[dir="rtl"] #tab-edit.active .create-form > *,
+html[dir="rtl"] #tab-agency .card.card-content > *,
+html[dir="rtl"] #tab-settings .card.card-content > *,
+html[dir="rtl"] #tab-furniture .card.card-content > *,
+html[dir="rtl"] #tab-shells .card.card-content > *,
+html[dir="rtl"] #tab-extended .card.card-content > *,
+html[dir="rtl"] #tab-agency .card.card-sidebar .sidebar-menu > *,
+html[dir="rtl"] #tab-settings .card.card-sidebar .sidebar-menu > *,
+html[dir="rtl"] #tab-furniture .card.card-sidebar .sidebar-menu > *,
+html[dir="rtl"] #tab-shells .card.card-sidebar .sidebar-menu > *,
+html[dir="rtl"] #tab-extended .card.card-sidebar .sidebar-menu > *,
+html[dir="rtl"] #tab-create #section-create-main > .create-settings-list > * {
+    direction: rtl;
+}
+
+html[dir="rtl"] #tab-edit #houses-list-view,
+html[dir="rtl"] #tab-edit #houses-list-view .manage-list-main-card,
+html[dir="rtl"] #tab-edit #houses-list-view .manage-list-main-content,
+html[dir="rtl"] #tab-edit #houses-list-view .manage-houses-list-container,
+html[dir="rtl"] #tab-edit #manage-houses-list {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+html[dir="rtl"] #tab-edit,
+html[dir="rtl"] #tab-edit > .manage-dashboard-grid,
+html[dir="rtl"] #tab-edit .manage-card-content,
+html[dir="rtl"] #tab-edit #section-manage-main,
+html[dir="rtl"] #tab-edit #houses-list-view .manage-list-main-card,
+html[dir="rtl"] #tab-edit #houses-list-view .manage-list-main-content,
+html[dir="rtl"] #tab-edit #houses-list-view .manage-houses-list-container,
+html[dir="rtl"] #tab-edit #manage-houses-list {
+    min-width: 0;
+}
+
+html[dir="rtl"] #tab-edit #manage-houses-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: hidden;
+}
+
+html[dir="rtl"] #tab-edit #manage-houses-list .house-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+html[dir="rtl"] #pap-tab-my-properties .job-dashboard-grid,
+html[dir="rtl"] .pap-container,
+html[dir="rtl"] .pap-tab-panel,
+html[dir="rtl"] #pap-tab-my-properties,
+html[dir="rtl"] #pap-tab-my-properties .job-card-content,
+html[dir="rtl"] #pap-tab-my-properties .job-houses-main,
+html[dir="rtl"] #pap-tab-my-properties .houses-list-container,
+html[dir="rtl"] #pap-tab-listings,
+html[dir="rtl"] #pap-tab-listings .job-dashboard-grid,
+html[dir="rtl"] #pap-tab-listings .job-card-content,
+html[dir="rtl"] #pap-tab-listings .job-houses-main,
+html[dir="rtl"] #pap-tab-listings #pap-listings-unified,
+html[dir="rtl"] #pap-tab-contracts,
+html[dir="rtl"] #pap-tab-contracts .pap-management-container,
+html[dir="rtl"] #pap-tab-contracts #pap-management-unified,
+html[dir="rtl"] #pap-tab-contracts .pap-listings-subsection,
+html[dir="rtl"] #pap-tab-my-properties .houses-list,
+html[dir="rtl"] #pap-tab-listings .pap-list,
+html[dir="rtl"] #pap-tab-contracts .pap-list {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+html[dir="rtl"] #pap-tab-my-properties .houses-list,
+html[dir="rtl"] #pap-tab-listings .pap-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: hidden;
+}
+
+html[dir="rtl"] #pap-tab-contracts .pap-list {
+    grid-template-columns: 1fr;
+    overflow-x: hidden;
+}
+
+html[dir="rtl"] #pap-tab-my-properties .house-card,
+html[dir="rtl"] #pap-tab-listings .house-card,
+html[dir="rtl"] #pap-tab-my-properties .pap-property-card,
+html[dir="rtl"] #pap-tab-listings .pap-property-card,
+html[dir="rtl"] #pap-tab-listings .pap-listing-card,
+html[dir="rtl"] #pap-tab-contracts .pap-contract-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+html[dir="rtl"] #pap-tab-listings .pap-listings-separator,
+html[dir="rtl"] #pap-tab-contracts .pap-listings-separator {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-inline: 0;
+    overflow: hidden;
+}
+
+html[dir="rtl"] #pap-tab-listings .pap-listings-separator::before,
+html[dir="rtl"] #pap-tab-listings .pap-listings-separator::after,
+html[dir="rtl"] #pap-tab-contracts .pap-listings-separator::before,
+html[dir="rtl"] #pap-tab-contracts .pap-listings-separator::after {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+html[dir="rtl"] #pap-tab-listings .pap-listings-separator span,
+html[dir="rtl"] #pap-tab-contracts .pap-listings-separator span {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+    html[dir="rtl"] #tab-edit #manage-houses-list,
+    html[dir="rtl"] #pap-tab-my-properties .houses-list,
+    html[dir="rtl"] #pap-tab-listings .pap-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    html[dir="rtl"] #tab-edit #manage-houses-list,
+    html[dir="rtl"] #pap-tab-my-properties .houses-list,
+    html[dir="rtl"] #pap-tab-listings .pap-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+html[dir="rtl"] #pap-tab-my-properties .houses-list-container,
+html[dir="rtl"] #pap-tab-listings #pap-listings-unified,
+html[dir="rtl"] #tab-edit #houses-list-view .manage-houses-list-container {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+html[dir="rtl"] #tab-edit #houses-list-view .manage-houses-search {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+html[dir="rtl"] input[type="date"],
+html[dir="rtl"] input[type="time"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] [data-ltr],
+html[dir="rtl"] .garage-plate-badge,
+html[dir="rtl"] .contract-id {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+html[dir="rtl"] input[type="number"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: right;
+}
+
+html[dir="rtl"] .coord-input {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: center;
+}
+
+html[dir="rtl"] .contract-number {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+html[dir="rtl"] .coords-inputs {
+    direction: ltr;
+}
+
+html[dir="rtl"] .coords-inputs .coords-btn,
+html[dir="rtl"] .coords-inputs .coords-reset-btn,
+html[dir="rtl"] .coords-inputs .coords-current-btn {
+    direction: rtl;
+}
+
+html[dir="rtl"] .setting-item,
+html[dir="rtl"] .setting-info,
+html[dir="rtl"] .form-actions,
+html[dir="rtl"] .manage-more-options-actions,
+html[dir="rtl"] .header-left,
+html[dir="rtl"] .card-header,
+html[dir="rtl"] .section-header {
+    direction: rtl;
+}
+
+html[dir="rtl"] .card-header .action-btn,
+html[dir="rtl"] .section-header .action-btn,
+html[dir="rtl"] #tab-edit #house-info-state .manage-grid > .card:nth-child(2) > .section-header #delete-btn {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .job-houses-main .house-header,
+html[dir="rtl"] .pap-list .house-header,
+html[dir="rtl"] .pap-property-header,
+html[dir="rtl"] .pap-listing-header,
+html[dir="rtl"] .garage-card-header,
+html[dir="rtl"] .contract-header {
+    direction: rtl;
+}
+
+html[dir="rtl"] .house-title-container,
+html[dir="rtl"] .pap-header-title-container,
+html[dir="rtl"] .garage-card-title-container {
+    direction: ltr;
+}
+
+html[dir="rtl"] .garage-card-title-container {
+    direction: rtl;
+    justify-content: flex-start;
+    text-align: right;
+}
+
+html[dir="rtl"] .house-id,
+html[dir="rtl"] .pap-property-header h4,
+html[dir="rtl"] .pap-listing-header h4,
+html[dir="rtl"] .garage-card-title {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .pap-property-badge,
+html[dir="rtl"] .pap-listing-badge {
+    right: auto;
+    left: 12px;
+}
+
+html[dir="rtl"] .pap-offers-badge,
+html[dir="rtl"] .pap-status-badge.transaction {
+    left: auto;
+    right: 12px;
+}
+
+html[dir="rtl"] .action-btn i,
+html[dir="rtl"] .pap-btn i,
+html[dir="rtl"] .garage-spawn-btn i,
+html[dir="rtl"] .garage-page-btn i,
+html[dir="rtl"] .house-actions .action-btn i {
+    margin-right: 0;
+    margin-left: 2px;
+}
+
+html[dir="rtl"] .job-houses-search i,
+html[dir="rtl"] .manage-houses-search i {
+    left: auto;
+    right: 12px;
+}
+
+html[dir="rtl"] .job-houses-search-input,
+html[dir="rtl"] .manage-houses-search-input {
+    padding-left: 12px;
+    padding-right: 34px;
+}
+
+html[dir="rtl"] #tab-edit #houses-list-view .manage-list-main-card {
+    padding-left: 0;
+    padding-right: 18px;
+}
+
+html[dir="rtl"] #tab-edit #houses-list-view .manage-list-main-header {
+    margin-left: 22px;
+    margin-right: 0;
+}
+
+html[dir="rtl"] #tab-edit #houses-list-view .manage-houses-list-container {
+    padding-left: 22px;
+    padding-right: 0;
+}
+
+html[dir="rtl"] #tab-edit #houses-list-view .manage-houses-search {
+    margin-left: 22px;
+    margin-right: 4px;
+}
+
+html[dir="rtl"] #statuschange {
+    margin-left: 0;
+    margin-right: 10px;
+}
+
+html[dir="rtl"] .manage-house-actions,
+html[dir="rtl"] .house-actions,
+html[dir="rtl"] .pap-property-actions,
+html[dir="rtl"] .pap-listing-actions,
+html[dir="rtl"] .pap-contract-actions,
+html[dir="rtl"] .garage-card-actions {
+    direction: rtl;
+}
+
+html[dir="rtl"] .job-houses-main .houses-list-container,
+html[dir="rtl"] .manage-houses-list-container,
+html[dir="rtl"] .garage-vehicles-scroll,
+html[dir="rtl"] .wardrobe-content {
+    padding-left: 4px;
+    padding-right: 0;
+}
+
+html[dir="rtl"] .setting-desc,
+html[dir="rtl"] .form-hint,
+html[dir="rtl"] .pap-listing-description,
+html[dir="rtl"] .pap-modal-description-text,
+html[dir="rtl"] .help-text {
+    unicode-bidi: plaintext;
+}
+
+html[dir="rtl"] .wardrobe-header,
+html[dir="rtl"] .wardrobe-navigation,
+html[dir="rtl"] .outfit-card,
+html[dir="rtl"] .wardrobe-save-panel,
+html[dir="rtl"] .wardrobe-content .section-header {
+    direction: rtl;
+}
+
+html[dir="rtl"] .wardrobe-card-actions,
+html[dir="rtl"] .wardrobe-tabs-tools {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .pap-chat-bubble-wrap.me {
+    justify-content: flex-start;
+}
+
+html[dir="rtl"] .pap-chat-bubble-wrap.them {
+    justify-content: flex-end;
+}
+
+html[dir="rtl"] .pap-chat-time {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .pap-chat-sender {
+    direction: rtl;
+    unicode-bidi: plaintext;
+}
+
+html[dir="rtl"] .job-contracts-main .contract-drawer-list-panel,
+html[dir="rtl"] .job-contracts-main .contract-drawer-contract-panel {
+    margin-left: 0;
+    margin-right: 0;
+    transform: translateX(8px);
+    transition-property: width, opacity, margin-right, transform;
+}
+
+html[dir="rtl"] .job-contracts-main .contract-list-item,
+html[dir="rtl"] .job-contracts-main .contract-list-item-main,
+html[dir="rtl"] .job-contracts-main .contract-list-item-right,
+html[dir="rtl"] .job-contracts-main .contract-stats-head,
+html[dir="rtl"] .job-contracts-main .contract-stats-amount-line,
+html[dir="rtl"] .job-contracts-main .contract-stats-legend-row {
+    direction: rtl;
+}
+
+html[dir="rtl"] .job-contracts-main .contract-list-item-meta-line {
+    direction: rtl;
+    unicode-bidi: plaintext;
+}
+
+html[dir="rtl"] .contract-paper,
+html[dir="rtl"] .contract-paper-wrapper,
+html[dir="rtl"] .pap-contract-paper-wrapper {
+    direction: rtl;
+}
+
+html[dir="rtl"] .contract-paper {
+    font-family: Arial, Tahoma, sans-serif;
+}
+
+html[dir="rtl"] .pap-modal-content,
+html[dir="rtl"] .pap-modal-header,
+html[dir="rtl"] .pap-modal-body,
+html[dir="rtl"] .pap-modal-footer,
+html[dir="rtl"] .pap-main-block-header,
+html[dir="rtl"] .agency-modal-main-block,
+html[dir="rtl"] .agency-contract-create-modal,
+html[dir="rtl"] .agency-house-details-main-block,
+html[dir="rtl"] .agency-house-buy-main-block,
+html[dir="rtl"] .agency-contract-house-grid,
+html[dir="rtl"] .agency-contract-form-row,
+html[dir="rtl"] .agency-house-buy-summary,
+html[dir="rtl"] .buttons-container {
+    direction: rtl;
+}
+
+html[dir="rtl"] .pap-modal-content .agency-house-title-container,
+html[dir="rtl"] .pap-modal-content.house-details-modal .agency-house-title-container {
+    direction: rtl;
+}
+
+html[dir="rtl"] .pap-main-block-header .agency-house-title-container {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+html[dir="rtl"] .pap-modal-content .pap-form-control,
+html[dir="rtl"] .pap-modal-content .pap-form-input,
+html[dir="rtl"] .pap-modal-content .pap-form-select,
+html[dir="rtl"] .pap-modal-content .pap-form-textarea,
+html[dir="rtl"] .pap-modal-content .agency-contract-control {
+    direction: rtl;
+    text-align: right;
+}
+
+html[dir="rtl"] .pap-modal-content .pap-modal-footer .pap-btn i,
+html[dir="rtl"] .pap-modal-content .agency-house-title-container button i {
+    margin-right: 0;
+    margin-left: 2px;
+}
+
+html[dir="rtl"] .burglary-minigame-pin-row,
+html[dir="rtl"] .burglary-minigame-pin-number {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .job-contracts-main .contract-drawer.is-open .contract-drawer-list-panel,
+html[dir="rtl"] .job-contracts-main .contract-drawer.has-open-contract .contract-drawer-contract-panel {
+    margin-left: 0;
+    margin-right: 8px;
+    transform: translateX(0);
+}
+
+html[dir="rtl"] .job-contracts-main .contract-drawer.is-opening .contract-drawer-list-panel .contract-drawer-panel-inner {
+    animation-name: nhContractFolderRevealRtl;
+}
+
+@keyframes nhContractFolderRevealRtl {
+    from {
+        opacity: 0;
+        transform: translateX(8px) scale(0.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+html[dir="rtl"] .burglary-qte-status,
+html[dir="rtl"] .burglary-difficulty-values,
+html[dir="rtl"] .burglary-chance-values {
+    direction: rtl;
+}
+
+html[dir="rtl"] .burglary-difficulty-values .setting-value-display,
+html[dir="rtl"] .burglary-chance-values .setting-value-display {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+@media (max-width: 1080px) {
+    html[dir="rtl"] .job-houses-sidebar-menu {
+        direction: rtl;
+    }
+
+    html[dir="rtl"] .job-house-filter-btn {
+        text-align: right;
+    }
+}
+
+@media (max-width: 768px) {
+    html[dir="rtl"] #tab-edit.active .create-form {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    html[dir="rtl"] .sidebar-item.active {
+        border-right: 1px solid var(--panel-border);
+        border-left: none;
+        border-bottom: 3px solid var(--text);
+    }
+}

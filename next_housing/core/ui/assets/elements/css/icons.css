@@ -1,0 +1,112 @@
+/*
+  ------------------------------------------------------------------------------------------------
+    Next Housing - Complete housing system
+  ------------------------------------------------------------------------------------------------
+  _   _ ________   _________ _____ ____  _____  ______ 
+ | \ | |  ____\ \ / /__   __/ ____/ __ \|  __ \|  ____|
+ |  \| | |__   \ V /   | | | |   | |  | | |__) | |__   
+ | . ` |  __|   > <    | | | |   | |  | |  _  /|  __|  
+ | |\  | |____ / . \   | | | |___| |__| | | \ \| |____ 
+ |_| \_|______/_/ \_\  |_|  \_____\____/|_|  \_\______|                                                       
+                                                       
+  ------------------------------------------------------------------------------------------------
+    Created for Nextcore Studio by Junnho
+  ------------------------------------------------------------------------------------------------
+    
+    Author: Nextcore Studio
+    Copyright © 2026 Junnho. All rights reserved.
+    Copyright © 2026 Nextcore Studio. All rights reserved.
+    License: EULA (see LICENSE file)
+    
+    Website: https://www.nextcorestudio.com/
+    Documentation: https://www.nextcorestudio.com/docs/next-housing/
+    Script Page: https://www.nextcorestudio.com/scripts/next-housing/
+
+--------------------------------------------------------------------------------------------------
+*/
+i.ph {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.sidebar-menu .sidebar-item i,
+.tab-btn i,
+.job-tab-btn i,
+.pap-tab-btn i,
+.btn-icon i,
+.card-icon i,
+.warning-icon i,
+.pap-refresh-btn i,
+.garage-card-icon i {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.lightbox-close i,
+.lightbox-nav i {
+    font-size: 20px;
+    line-height: 1;
+}
+
+@keyframes nhRefreshSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.nh-refresh-icon-spinning {
+    display: inline-block;
+    transform-origin: 50% 50%;
+    animation: nhRefreshSpin var(--nh-refresh-spin-duration, 650ms) linear 1;
+}
+
+#tab-edit #section-manage-main .visit-btn .btn-icon i,
+#tab-edit #section-manage-main .coords-btn .btn-icon i,
+#tab-create #section-create-main .visit-btn .btn-icon i,
+#tab-create #section-create-main .coords-btn .btn-icon i {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.house-image-placeholder i.ph,
+.house-images-container .no-images i.ph,
+.pap-image-placeholder i.ph {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.pap-list .house-image-placeholder i.ph {
+    font-size: 28px;
+    line-height: 1;
+}
+
+body .house-image-overlay .gps-icon-btn,
+body .house-image-overlay .gps-icon-btn:hover,
+body .house-image-overlay .gps-icon-btn:focus,
+body .house-image-overlay .gps-icon-btn:active {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    padding: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+body .house-image-overlay .gps-icon-btn::before,
+body .house-image-overlay .gps-icon-btn::after {
+    content: none;
+    display: none;
+}
+
+body .house-image-overlay .gps-icon-btn i {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.95));
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+}

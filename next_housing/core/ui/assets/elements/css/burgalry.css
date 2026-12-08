@@ -1,0 +1,239 @@
+/*
+  ------------------------------------------------------------------------------------------------
+    Next Housing - Complete housing system
+  ------------------------------------------------------------------------------------------------
+  _   _ ________   _________ _____ ____  _____  ______ 
+ | \ | |  ____\ \ / /__   __/ ____/ __ \|  __ \|  ____|
+ |  \| | |__   \ V /   | | | |   | |  | | |__) | |__   
+ | . ` |  __|   > <    | | | |   | |  | |  _  /|  __|  
+ | |\  | |____ / . \   | | | |___| |__| | | \ \| |____ 
+ |_| \_|______/_/ \_\  |_|  \_____\____/|_|  \_\______|                                                       
+                                                       
+  ------------------------------------------------------------------------------------------------
+    Created for Nextcore Studio by Junnho
+  ------------------------------------------------------------------------------------------------
+    
+    Author: Nextcore Studio
+    Copyright © 2026 Junnho. All rights reserved.
+    Copyright © 2026 Nextcore Studio. All rights reserved.
+    License: EULA (see LICENSE file)
+    
+    Website: https://www.nextcorestudio.com/
+    Documentation: https://www.nextcorestudio.com/docs/next-housing/
+    Script Page: https://www.nextcorestudio.com/scripts/next-housing/
+
+--------------------------------------------------------------------------------------------------
+*/
+#burglary-lockpick-root {
+    position: fixed;
+    z-index: 11000;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    background: transparent;
+    cursor: default;
+    pointer-events: auto;
+    user-select: none;
+}
+
+#burglary-lockpick-root .burglary-qte-circle {
+    position: relative;
+    width: min(46vw, 360px);
+    aspect-ratio: 1;
+    color: rgba(255, 255, 255, 0.9);
+    font-family: 'Roboto Mono', monospace;
+    user-select: none;
+}
+
+#burglary-lockpick-root .burglary-qte-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+#burglary-lockpick-root .burglary-qte-disc {
+    fill: rgba(5, 5, 5, 0.78);
+    stroke: none;
+}
+
+#burglary-lockpick-root .burglary-qte-outer-ring {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.5);
+    stroke-width: 8;
+}
+
+#burglary-lockpick-root .burglary-qte-target {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 14;
+    stroke-linecap: butt;
+}
+
+#burglary-lockpick-root .burglary-qte-inner-ring {
+    display: none;
+}
+
+#burglary-lockpick-root .burglary-qte-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 190px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    transform: translate(-50%, -50%);
+}
+
+#burglary-lockpick-root .burglary-qte-keyhole {
+    display: block;
+    width: 90px;
+    height: 180px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+#burglary-lockpick-root .burglary-qte-keyhole-base {
+    fill: rgba(255, 255, 255, 0.52);
+    stroke: none;
+}
+
+#burglary-lockpick-root .burglary-qte-keyhole-fill {
+    fill: #ffffff;
+    transition: y 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.18s ease;
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+}
+
+.burglary-difficulty-slider {
+    width: 100%;
+}
+
+.burglary-chance-slider {
+    width: 100%;
+}
+
+.burglary-difficulty-values,
+.burglary-chance-values {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 11px;
+}
+
+.burglary-difficulty-values .setting-value-display,
+.burglary-chance-values .setting-value-display {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+#burglary-lockpick-root .burglary-qte-marker {
+    pointer-events: none;
+    transform-box: view-box;
+    transform-origin: 180px 180px;
+}
+
+#burglary-lockpick-root .burglary-qte-marker line {
+    stroke: #ffffff;
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+#burglary-lockpick-root .burglary-qte-steps {
+    position: absolute;
+    right: 0;
+    bottom: -18px;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+#burglary-lockpick-root .burglary-qte-step {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: transparent;
+}
+
+#burglary-lockpick-root .burglary-qte-step.is-current,
+#burglary-lockpick-root .burglary-qte-step.is-complete {
+    border-color: #ffffff;
+}
+
+#burglary-lockpick-root .burglary-qte-step.is-complete {
+    background: #ffffff;
+}
+
+#burglary-lockpick-root .burglary-qte-status {
+    position: absolute;
+    right: 0;
+    bottom: -44px;
+    left: 0;
+    min-height: 12px;
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#burglary-lockpick-root.is-pressing .burglary-qte-marker line {
+    stroke-width: 10;
+}
+
+#burglary-lockpick-root.is-success .burglary-qte-target,
+#burglary-lockpick-root.is-unlocked .burglary-qte-target,
+#burglary-lockpick-root.is-missed .burglary-qte-target {
+    stroke: #ffffff;
+}
+
+#burglary-lockpick-root.is-success .burglary-qte-status,
+#burglary-lockpick-root.is-unlocked .burglary-qte-status,
+#burglary-lockpick-root.is-missed .burglary-qte-status {
+    color: #ffffff;
+}
+
+#burglary-lockpick-root.is-success .burglary-qte-keyhole-fill,
+#burglary-lockpick-root.is-unlocked .burglary-qte-keyhole-fill {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.65));
+}
+
+#burglary-lockpick-root.is-missed .burglary-qte-circle {
+    animation: burglary-qte-circle-missed 0.2s linear;
+}
+
+@keyframes burglary-qte-circle-missed {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+@media (max-width: 560px) {
+    #burglary-lockpick-root .burglary-qte-circle {
+        width: min(78vw, 320px);
+    }
+}

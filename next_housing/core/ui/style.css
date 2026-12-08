@@ -1,0 +1,1640 @@
+/*
+  ------------------------------------------------------------------------------------------------
+    Next Housing - Complete housing system
+  ------------------------------------------------------------------------------------------------
+  _   _ ________   _________ _____ ____  _____  ______ 
+ | \ | |  ____\ \ / /__   __/ ____/ __ \|  __ \|  ____|
+ |  \| | |__   \ V /   | | | |   | |  | | |__) | |__   
+ | . ` |  __|   > <    | | | |   | |  | |  _  /|  __|  
+ | |\  | |____ / . \   | | | |___| |__| | | \ \| |____ 
+ |_| \_|______/_/ \_\  |_|  \_____\____/|_|  \_\______|                                                       
+                                                       
+  ------------------------------------------------------------------------------------------------
+    Created for Nextcore Studio by Junnho
+  ------------------------------------------------------------------------------------------------
+    
+    Author: Nextcore Studio
+    Copyright © 2026 Junnho. All rights reserved.
+    Copyright © 2026 Nextcore Studio. All rights reserved.
+    License: EULA (see LICENSE file)
+    
+    Website: https://www.nextcorestudio.com/
+    Documentation: https://www.nextcorestudio.com/docs/next-housing/
+    Script Page: https://www.nextcorestudio.com/scripts/next-housing/
+
+--------------------------------------------------------------------------------------------------
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Roboto+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --bg: #000000;
+    --panel: #0E0E0E;
+    --panel-border: rgba(255, 255, 255, 0.06);
+    --text: #ffffff;
+    --muted: rgba(255, 255, 255, 0.4);
+    --accent: #ffffff;
+    --accent-2: #ffffff;
+    --danger: #ff4444;
+    --success: #44ff44;
+    --input: rgba(0, 0, 0, 0.3);
+    --input-border: rgba(255, 255, 255, 0.05);
+    --hover: var(--nh-hover-background);
+    --shadow: rgba(0, 0, 0, 0.5);
+    --nh-panel-border-color: #0e0e0d;
+    --nh-panel-border: 2px solid var(--nh-panel-border-color);
+    --nh-subpanel-border: 1.8px solid var(--nh-panel-border-color);
+    --nh-main-block-background: #10100f;
+    --nh-subpanel-background: #1a1918;
+    --nh-hover-background: #20201f;
+    --nh-button-background: var(--nh-subpanel-background);
+    --nh-sidebar-active-background: var(--nh-hover-background);
+    --nh-control-hover-border-color: var(--input-border);
+    --nh-card-border: 1px solid var(--input-border);
+    --nh-tile-border: 1px solid var(--panel-border);
+    --nh-tile-background: rgba(0, 0, 0, 0.2);
+    --nh-tile-button-border: var(--nh-subpanel-border);
+    --nh-scrollbar-size: 4px;
+}
+
+html.nh-extended-background-pending #container.show,
+html.nh-extended-background-pending .garage-container,
+html.nh-extended-background-pending #job-interface .job-container,
+html.nh-extended-background-pending .pap-interface:not(.hidden),
+html.nh-extended-background-pending .wardrobe-container.show,
+html.nh-extended-background-pending #dynamic-global-modal:not(.hidden) .pap-modal-content {
+    background: #030407 !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: transparent !important;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    color: #fff;
+}
+
+body.nh-cursor-disabled::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    background: transparent;
+    pointer-events: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.nui-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    z-index: -1;
+    pointer-events: none;
+}
+
+#alt-mode-hint {
+    position: fixed;
+    left: 50%;
+    top: calc(50% + min(40vh, 400px) + 20px);
+    max-width: calc(100vw - 32px);
+    padding: 0 12px;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.15px;
+    text-align: center;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.985);
+    transition: opacity 0.18s ease, transform 0.23s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0.23s;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10001;
+}
+
+#alt-mode-hint.alt-mode-active {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    transition-delay: 0s;
+}
+
+body.nh-decoration-construction-mode #alt-mode-hint {
+    top: auto;
+    bottom: 336px;
+}
+
+body.nh-decoration-construction-mode.nh-decoration-construction-minimized #alt-mode-hint {
+    bottom: 96px;
+}
+
+.container,
+.job-container,
+.garage-container,
+.pap-modal-content {
+    width: min(1100px, 92vw);
+    height: min(80vh, 800px);
+    background: #000000;
+    border-radius: 20px;
+    padding: 32px 32px 16px 32px;
+    color: #ffffff;
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+}
+
+
+.container,
+.job-container,
+.garage-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -50%, 0);
+    flex-direction: column;
+}
+
+.container::before,
+.job-container::before,
+.garage-container::before,
+.pap-interface::before,
+.wardrobe-container::before,
+.pap-modal-content::before,
+.modal-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.03) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.15;
+    border-radius: inherit;
+}
+
+.container::after,
+.job-container::after,
+.garage-container::after,
+.pap-interface::after,
+.wardrobe-container::after,
+.pap-modal-content::after,
+.modal-container::after {
+    content: none;
+}
+
+.modal-container {
+    position: relative;
+}
+
+.tab-bar,
+.job-tabs,
+.pap-tabs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.tab-bar::-webkit-scrollbar,
+.job-tabs::-webkit-scrollbar,
+.pap-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+::-webkit-scrollbar-button {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    background-color: transparent !important;
+    border: 0 !important;
+    color: transparent !important;
+    opacity: 0 !important;
+    -webkit-appearance: none !important;
+}
+
+.tab-btn,
+.job-tab-btn,
+.pap-tab-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    flex: 0 0 auto;
+}
+
+.tab-btn,
+.job-tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn > span,
+.job-tab-btn > span,
+.pap-tab-btn > span {
+    white-space: nowrap;
+}
+
+.tab-btn:hover,
+.job-tab-btn:hover,
+.pap-tab-btn:hover {
+    color: #fff;
+    background: var(--nh-hover-background);
+}
+
+.tab-btn.active,
+.job-tab-btn.active,
+.pap-tab-btn.active {
+    color: #ffffff;
+    background: var(--nh-hover-background);
+}
+
+
+#tab-edit .create-form::-webkit-scrollbar,
+#tab-edit #houses-list-view .manage-houses-list-container::-webkit-scrollbar,
+#keys-modal-list::-webkit-scrollbar,
+#tab-agency .card.card-content::-webkit-scrollbar,
+#tab-settings .card.card-content::-webkit-scrollbar,
+#tab-shells .card.card-content::-webkit-scrollbar,
+#tab-create .card.card-content::-webkit-scrollbar,
+#tab-extended .card.card-content::-webkit-scrollbar,
+#decoration-interface .decoration-main::-webkit-scrollbar,
+#decoration-interface .card.card-sidebar .sidebar-menu::-webkit-scrollbar,
+#decoration-interface .decoration-objects::-webkit-scrollbar,
+#tab-agency .card.card-sidebar .sidebar-menu::-webkit-scrollbar,
+#tab-settings .card.card-sidebar .sidebar-menu::-webkit-scrollbar,
+#tab-shells .card.card-sidebar .sidebar-menu::-webkit-scrollbar,
+#tab-extended .card.card-sidebar .sidebar-menu::-webkit-scrollbar,
+.job-interface .contracts-container::-webkit-scrollbar,
+.job-interface .unpaid-container::-webkit-scrollbar,
+.job-interface .job-houses-sidebar-menu::-webkit-scrollbar,
+.job-interface .contract-list-mode::-webkit-scrollbar,
+.job-interface .contract-sheet-body::-webkit-scrollbar,
+.pap-interface .pap-list-container::-webkit-scrollbar,
+.garage-vehicles-scroll::-webkit-scrollbar,
+.wardrobe-content::-webkit-scrollbar,
+.pap-chat-messages::-webkit-scrollbar,
+.pap-modal-body::-webkit-scrollbar,
+.pap-modal-content.house-details-modal .agency-house-details-main-block::-webkit-scrollbar,
+.job-interface .job-houses-main::-webkit-scrollbar,
+.pap-interface .job-houses-main::-webkit-scrollbar,
+.custom-dropdown-list::-webkit-scrollbar,
+.player-contract-interface .contract-paper::-webkit-scrollbar,
+.pap-contract-interface .pap-contract-paper::-webkit-scrollbar {
+    width: var(--nh-scrollbar-size);
+    height: var(--nh-scrollbar-size);
+    border-radius: 999px;
+}
+
+#tab-edit .create-form::-webkit-scrollbar-track,
+#tab-edit #houses-list-view .manage-houses-list-container::-webkit-scrollbar-track,
+#keys-modal-list::-webkit-scrollbar-track,
+#tab-agency .card.card-content::-webkit-scrollbar-track,
+#tab-settings .card.card-content::-webkit-scrollbar-track,
+#tab-shells .card.card-content::-webkit-scrollbar-track,
+#tab-create .card.card-content::-webkit-scrollbar-track,
+#tab-extended .card.card-content::-webkit-scrollbar-track,
+#decoration-interface .decoration-main::-webkit-scrollbar-track,
+#decoration-interface .card.card-sidebar .sidebar-menu::-webkit-scrollbar-track,
+#decoration-interface .decoration-objects::-webkit-scrollbar-track,
+#tab-agency .card.card-sidebar .sidebar-menu::-webkit-scrollbar-track,
+#tab-settings .card.card-sidebar .sidebar-menu::-webkit-scrollbar-track,
+#tab-shells .card.card-sidebar .sidebar-menu::-webkit-scrollbar-track,
+#tab-extended .card.card-sidebar .sidebar-menu::-webkit-scrollbar-track,
+.job-interface .contracts-container::-webkit-scrollbar-track,
+.job-interface .unpaid-container::-webkit-scrollbar-track,
+.job-interface .job-houses-sidebar-menu::-webkit-scrollbar-track,
+.job-interface .contract-list-mode::-webkit-scrollbar-track,
+.job-interface .contract-sheet-body::-webkit-scrollbar-track,
+.pap-interface .pap-list-container::-webkit-scrollbar-track,
+.garage-vehicles-scroll::-webkit-scrollbar-track,
+.wardrobe-content::-webkit-scrollbar-track,
+.pap-chat-messages::-webkit-scrollbar-track,
+.pap-modal-body::-webkit-scrollbar-track,
+.pap-modal-content.house-details-modal .agency-house-details-main-block::-webkit-scrollbar-track,
+.job-interface .job-houses-main::-webkit-scrollbar-track,
+.pap-interface .job-houses-main::-webkit-scrollbar-track,
+.custom-dropdown-list::-webkit-scrollbar-track,
+.player-contract-interface .contract-paper::-webkit-scrollbar-track,
+.pap-contract-interface .pap-contract-paper::-webkit-scrollbar-track {
+    margin: 0;
+    background: transparent;
+    border-radius: 999px;
+    border: 0;
+}
+
+::-webkit-scrollbar-track-piece:vertical:start {
+    margin-top: 24px;
+}
+
+::-webkit-scrollbar-track-piece:vertical:end {
+    margin-bottom: 24px;
+}
+
+#tab-edit .create-form::-webkit-scrollbar-thumb,
+#tab-edit #houses-list-view .manage-houses-list-container::-webkit-scrollbar-thumb,
+#keys-modal-list::-webkit-scrollbar-thumb,
+#tab-agency .card.card-content::-webkit-scrollbar-thumb,
+#tab-settings .card.card-content::-webkit-scrollbar-thumb,
+#tab-shells .card.card-content::-webkit-scrollbar-thumb,
+#tab-create .card.card-content::-webkit-scrollbar-thumb,
+#tab-extended .card.card-content::-webkit-scrollbar-thumb,
+#decoration-interface .decoration-main::-webkit-scrollbar-thumb,
+#decoration-interface .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb,
+#decoration-interface .decoration-objects::-webkit-scrollbar-thumb,
+#tab-agency .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb,
+#tab-settings .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb,
+#tab-shells .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb,
+#tab-extended .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb,
+.job-interface .contracts-container::-webkit-scrollbar-thumb,
+.job-interface .unpaid-container::-webkit-scrollbar-thumb,
+.job-interface .job-houses-sidebar-menu::-webkit-scrollbar-thumb,
+.job-interface .contract-list-mode::-webkit-scrollbar-thumb,
+.job-interface .contract-sheet-body::-webkit-scrollbar-thumb,
+.pap-interface .pap-list-container::-webkit-scrollbar-thumb,
+.garage-vehicles-scroll::-webkit-scrollbar-thumb,
+.wardrobe-content::-webkit-scrollbar-thumb,
+.pap-chat-messages::-webkit-scrollbar-thumb,
+.pap-modal-body::-webkit-scrollbar-thumb,
+.pap-modal-content.house-details-modal .agency-house-details-main-block::-webkit-scrollbar-thumb,
+.job-interface .job-houses-main::-webkit-scrollbar-thumb,
+.pap-interface .job-houses-main::-webkit-scrollbar-thumb,
+.custom-dropdown-list::-webkit-scrollbar-thumb,
+.player-contract-interface .contract-paper::-webkit-scrollbar-thumb,
+.pap-contract-interface .pap-contract-paper::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+}
+
+#tab-edit .create-form::-webkit-scrollbar-thumb:hover,
+#tab-edit #houses-list-view .manage-houses-list-container::-webkit-scrollbar-thumb:hover,
+#keys-modal-list::-webkit-scrollbar-thumb:hover,
+#tab-agency .card.card-content::-webkit-scrollbar-thumb:hover,
+#tab-settings .card.card-content::-webkit-scrollbar-thumb:hover,
+#tab-shells .card.card-content::-webkit-scrollbar-thumb:hover,
+#tab-create .card.card-content::-webkit-scrollbar-thumb:hover,
+#tab-extended .card.card-content::-webkit-scrollbar-thumb:hover,
+#decoration-interface .decoration-main::-webkit-scrollbar-thumb:hover,
+#decoration-interface .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb:hover,
+#decoration-interface .decoration-objects::-webkit-scrollbar-thumb:hover,
+#tab-agency .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb:hover,
+#tab-settings .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb:hover,
+#tab-shells .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb:hover,
+#tab-extended .card.card-sidebar .sidebar-menu::-webkit-scrollbar-thumb:hover,
+.job-interface .contracts-container::-webkit-scrollbar-thumb:hover,
+.job-interface .unpaid-container::-webkit-scrollbar-thumb:hover,
+.job-interface .job-houses-sidebar-menu::-webkit-scrollbar-thumb:hover,
+.job-interface .contract-list-mode::-webkit-scrollbar-thumb:hover,
+.job-interface .contract-sheet-body::-webkit-scrollbar-thumb:hover,
+.pap-interface .pap-list-container::-webkit-scrollbar-thumb:hover,
+.garage-vehicles-scroll::-webkit-scrollbar-thumb:hover,
+.wardrobe-content::-webkit-scrollbar-thumb:hover,
+.pap-chat-messages::-webkit-scrollbar-thumb:hover,
+.pap-modal-body::-webkit-scrollbar-thumb:hover,
+.pap-modal-content.house-details-modal .agency-house-details-main-block::-webkit-scrollbar-thumb:hover,
+.job-interface .job-houses-main::-webkit-scrollbar-thumb:hover,
+.pap-interface .job-houses-main::-webkit-scrollbar-thumb:hover,
+.custom-dropdown-list::-webkit-scrollbar-thumb:hover,
+.player-contract-interface .contract-paper::-webkit-scrollbar-thumb:hover,
+.pap-contract-interface .pap-contract-paper::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.house-images-container::-webkit-scrollbar,
+.house-images-grid::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.card.card-content > .content-section:not(.manage-content-section) {
+    margin-inline-end: -4px;
+}
+
+
+.house-card,
+.contract-card,
+.pap-property-card,
+.pap-listing-card,
+.garage-vehicle-card {
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.header,
+.job-header,
+.pap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0;
+    padding-bottom: 24px;
+    border-bottom: none;
+    background: transparent;
+    height: auto;
+    flex-shrink: 0;
+    opacity: 0;
+}
+
+.title,
+.job-title,
+.pap-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+    color: #fff;
+    margin: 0;
+    transition: letter-spacing 0.3s ease, text-shadow 0.3s ease;
+}
+
+.title:hover,
+.job-title:hover,
+.pap-title:hover {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.5px;
+}
+
+.square-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    min-height: 8px;
+    background-color: #ffffff;
+    margin: 0 4px;
+    border-radius: 1px;
+    vertical-align: 0px;
+}
+
+.title .square-dot,
+.job-title .square-dot,
+.pap-title .square-dot {
+    margin: 0 4px;
+}
+
+.subtitle,
+.pap-subtitle {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.nh-brand-header-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.nh-brand-text-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.nh-brand-logo {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    min-height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-top: 0;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+}
+
+.meta-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.badge-version {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.command-hint {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.3);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding-right: 4px;
+}
+
+.close-btn,
+.pap-close-btn,
+.nh-minimize-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    border-radius: 6px;
+}
+
+.close-btn:hover,
+.pap-close-btn:hover,
+.nh-minimize-btn:hover {
+    color: #fff;
+    cursor: pointer;
+}
+
+.nh-window-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    flex-shrink: 0;
+}
+
+.nh-window-controls .close-btn,
+.nh-window-controls .pap-close-btn,
+.nh-minimize-btn {
+    width: 36px;
+    height: 30px;
+    padding: 6px;
+}
+
+.nh-minimize-glyph {
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.container,
+.pap-interface,
+.job-interface,
+.job-container {
+    transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        top 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        left 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.28s ease,
+        opacity 0.18s ease;
+}
+
+.container.nh-interface-gameplay,
+.pap-interface.nh-interface-gameplay,
+.job-interface.nh-interface-gameplay .job-container {
+    opacity: 0.9;
+}
+
+.container.nh-interface-gameplay,
+.pap-interface.nh-interface-gameplay,
+.job-interface.nh-interface-gameplay,
+.garage-container.nh-interface-gameplay,
+.wardrobe-container.nh-interface-gameplay {
+    user-select: none;
+}
+
+.nh-interface-gameplay,
+.nh-interface-gameplay * {
+    pointer-events: none !important;
+}
+
+.container.nh-interface-minimized,
+.pap-interface.nh-interface-minimized,
+.job-interface.nh-interface-minimized {
+    top: calc(100vh - 62px - var(--nh-minimized-offset, 0px));
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: min(620px, calc(100vw - 32px));
+    height: 76px;
+    min-height: 76px;
+    transform: translate3d(-50%, -50%, 0);
+    border-radius: 38px;
+    padding: 0 22px 0 30px;
+    overflow: hidden;
+    z-index: 10000;
+}
+
+.container.nh-interface-closing,
+.pap-interface.nh-interface-closing {
+    top: calc(100vh - 62px);
+    bottom: auto;
+    left: 50%;
+    width: min(620px, calc(100vw - 32px));
+    height: 76px;
+    min-height: 76px;
+    transform: translate3d(-50%, -50%, 0);
+    border-radius: 38px;
+    padding: 0 22px 0 30px;
+    overflow: hidden;
+    z-index: 10000;
+}
+
+.job-interface.nh-interface-closing {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    transform: none;
+    align-items: stretch;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.job-interface.nh-interface-closing .job-container {
+    position: fixed;
+    top: calc(100vh - 62px);
+    left: 50%;
+    width: min(620px, calc(100vw - 32px));
+    height: 76px;
+    min-height: 76px;
+    padding: 0 22px 0 30px;
+    transform: translate3d(-50%, -50%, 0);
+    border-radius: 38px;
+    pointer-events: auto;
+}
+
+.container.nh-interface-closing > :not(.header):not(#nh-premium-background-canvas):not(#nh-premium-background-webgl),
+.pap-interface.nh-interface-closing .pap-tabs,
+.pap-interface.nh-interface-closing .pap-tab-panel,
+.job-interface.nh-interface-closing .job-tabs,
+.job-interface.nh-interface-closing .job-tab-panel,
+.job-interface.nh-interface-closing .job-bottom-spacer {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+}
+
+.container.nh-interface-minimized,
+.pap-interface.nh-interface-minimized {
+    display: flex;
+}
+
+.container.nh-interface-minimized > .header,
+.container.nh-interface-closing > .header,
+.pap-interface.nh-interface-minimized .pap-header,
+.pap-interface.nh-interface-closing .pap-header,
+.job-interface.nh-interface-minimized .job-header,
+.job-interface.nh-interface-closing .job-header {
+    align-items: center;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    opacity: 1;
+    animation: none;
+}
+
+.container.nh-interface-minimized > :not(.header):not(#nh-premium-background-canvas):not(#nh-premium-background-webgl),
+.container.nh-interface-closing > :not(.header):not(#nh-premium-background-canvas):not(#nh-premium-background-webgl),
+.pap-interface.nh-interface-minimized .pap-tabs,
+.pap-interface.nh-interface-closing .pap-tabs,
+.pap-interface.nh-interface-minimized .pap-tab-panel,
+.pap-interface.nh-interface-closing .pap-tab-panel,
+.job-interface.nh-interface-minimized .job-tabs,
+.job-interface.nh-interface-closing .job-tabs,
+.job-interface.nh-interface-minimized .job-tab-panel,
+.job-interface.nh-interface-closing .job-tab-panel,
+.job-interface.nh-interface-minimized .job-bottom-spacer {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+}
+
+.container.nh-interface-minimized > :not(.header):not(#nh-premium-background-canvas):not(#nh-premium-background-webgl),
+.container.nh-interface-closing > :not(.header):not(#nh-premium-background-canvas):not(#nh-premium-background-webgl),
+.pap-interface.nh-interface-minimized .pap-tabs,
+.pap-interface.nh-interface-closing .pap-tabs,
+.pap-interface.nh-interface-minimized .pap-tab-panel,
+.pap-interface.nh-interface-closing .pap-tab-panel,
+.job-interface.nh-interface-minimized .job-tabs,
+.job-interface.nh-interface-closing .job-tabs,
+.job-interface.nh-interface-minimized .job-tab-panel,
+.job-interface.nh-interface-closing .job-tab-panel,
+.job-interface.nh-interface-minimized .job-bottom-spacer {
+    max-height: 0;
+    min-height: 0;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.container > :not(.header):not(#nh-premium-background-canvas):not(#nh-premium-background-webgl),
+.pap-interface .pap-tabs,
+.pap-interface .pap-tab-panel,
+.job-interface .job-tabs,
+.job-interface .job-tab-panel,
+.job-interface .job-bottom-spacer {
+    transition: opacity 0.18s ease, transform 0.23s cubic-bezier(0.16, 1, 0.3, 1),
+        max-height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+        padding 0.28s ease, margin 0.28s ease;
+}
+
+.container.nh-interface-minimized .header,
+.container.nh-interface-closing .header,
+.container.nh-interface-minimized > :not(.header):not(#nh-premium-background-canvas):not(#nh-premium-background-webgl),
+.container.nh-interface-closing > :not(.header):not(#nh-premium-background-canvas):not(#nh-premium-background-webgl),
+.pap-interface.nh-interface-minimized .pap-header,
+.pap-interface.nh-interface-closing .pap-header,
+.pap-interface.nh-interface-minimized .pap-tabs,
+.pap-interface.nh-interface-closing .pap-tabs,
+.pap-interface.nh-interface-minimized .pap-tab-panel,
+.pap-interface.nh-interface-closing .pap-tab-panel,
+.job-interface.nh-interface-minimized .job-header,
+.job-interface.nh-interface-closing .job-header,
+.job-interface.nh-interface-minimized .job-tabs,
+.job-interface.nh-interface-closing .job-tabs,
+.job-interface.nh-interface-minimized .job-tab-panel,
+.job-interface.nh-interface-closing .job-tab-panel,
+.job-interface.nh-interface-minimized .job-bottom-spacer {
+    animation: none !important;
+}
+
+.job-interface.nh-interface-minimized {
+    top: 0;
+    bottom: auto;
+    left: 0;
+    right: auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    transform: none;
+    align-items: stretch;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.job-interface.nh-interface-minimized .job-container {
+    position: fixed;
+    top: calc(100vh - 62px - var(--nh-minimized-offset, 0px));
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: min(620px, calc(100vw - 32px));
+    height: 76px;
+    min-height: 76px;
+    padding: 0 22px 0 30px;
+    transform: translate3d(-50%, -50%, 0);
+    border-radius: 38px;
+    pointer-events: auto;
+}
+
+.container.nh-interface-minimized,
+.pap-interface.nh-interface-minimized,
+.job-interface.nh-interface-minimized .job-container,
+.container.nh-interface-closing,
+.pap-interface.nh-interface-closing,
+.job-interface.nh-interface-closing .job-container {
+    background: #000000;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 24px 72px rgba(0, 0, 0, 0.5);
+    isolation: isolate;
+}
+
+.container.nh-interface-minimized::after,
+.pap-interface.nh-interface-minimized::after,
+.job-interface.nh-interface-minimized .job-container::after,
+.container.nh-interface-closing::after,
+.pap-interface.nh-interface-closing::after,
+.job-interface.nh-interface-closing .job-container::after {
+    content: none;
+}
+
+.container.nh-interface-minimized:hover,
+.pap-interface.nh-interface-minimized:hover,
+.job-interface.nh-interface-minimized .job-container:hover {
+    transform: translate3d(-50%, calc(-50% - 4px), 0);
+}
+
+.container.nh-interface-minimized .title,
+.container.nh-interface-minimized .subtitle,
+.container.nh-interface-closing .title,
+.container.nh-interface-closing .subtitle,
+.pap-interface.nh-interface-minimized .pap-title,
+.pap-interface.nh-interface-minimized .pap-subtitle,
+.pap-interface.nh-interface-closing .pap-title,
+.pap-interface.nh-interface-closing .pap-subtitle,
+.job-interface.nh-interface-minimized .job-title,
+.job-interface.nh-interface-minimized .subtitle,
+.job-interface.nh-interface-closing .job-title,
+.job-interface.nh-interface-closing .subtitle {
+    transition: font-size 0.28s ease, letter-spacing 0.28s ease, opacity 0.28s ease;
+}
+
+.container.nh-interface-minimized .title,
+.container.nh-interface-closing .title,
+.pap-interface.nh-interface-minimized .pap-title,
+.pap-interface.nh-interface-closing .pap-title,
+.job-interface.nh-interface-minimized .job-title {
+    letter-spacing: -0.25px;
+}
+
+.container.nh-interface-minimized .nh-window-controls,
+.container.nh-interface-closing .nh-window-controls,
+.pap-interface.nh-interface-minimized .nh-window-controls,
+.pap-interface.nh-interface-closing .nh-window-controls,
+.job-interface.nh-interface-minimized .nh-window-controls,
+.job-interface.nh-interface-closing .nh-window-controls {
+    gap: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.container.nh-interface-minimized .nh-window-controls .close-btn,
+.container.nh-interface-minimized .nh-minimize-btn,
+.container.nh-interface-closing .nh-window-controls .close-btn,
+.container.nh-interface-closing .nh-minimize-btn,
+.pap-interface.nh-interface-minimized .nh-window-controls .pap-close-btn,
+.pap-interface.nh-interface-minimized .nh-minimize-btn,
+.pap-interface.nh-interface-closing .nh-window-controls .pap-close-btn,
+.pap-interface.nh-interface-closing .nh-minimize-btn,
+.job-interface.nh-interface-minimized .nh-window-controls .close-btn,
+.job-interface.nh-interface-minimized .nh-minimize-btn,
+.job-interface.nh-interface-closing .nh-window-controls .close-btn,
+.job-interface.nh-interface-closing .nh-minimize-btn {
+    width: 30px;
+    height: 27px;
+}
+
+.container.nh-interface-minimized .header-right,
+.container.nh-interface-closing .header-right,
+.pap-interface.nh-interface-minimized .header-right,
+.pap-interface.nh-interface-closing .header-right,
+.job-interface.nh-interface-minimized .header-right,
+.job-interface.nh-interface-closing .header-right {
+    gap: 14px;
+}
+
+@media (max-width: 600px) {
+    .container.nh-interface-minimized,
+    .pap-interface.nh-interface-minimized {
+        top: calc(100vh - 54px - var(--nh-minimized-offset, 0px));
+        bottom: auto;
+        left: 50%;
+        right: auto;
+        width: calc(100vw - 24px);
+        padding-left: 24px;
+        padding-right: 16px;
+    }
+
+    .job-interface.nh-interface-minimized {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 0;
+        transform: none;
+    }
+
+    .container.nh-interface-closing,
+    .pap-interface.nh-interface-closing {
+        top: calc(100vh - 54px);
+        width: calc(100vw - 24px);
+        padding-left: 24px;
+        padding-right: 16px;
+    }
+
+    .job-interface.nh-interface-minimized .job-container {
+        top: calc(100vh - 54px - var(--nh-minimized-offset, 0px));
+        bottom: auto;
+        left: 50%;
+        right: auto;
+        width: calc(100vw - 24px);
+        transform: translate3d(-50%, -50%, 0);
+        padding-left: 24px;
+        padding-right: 16px;
+    }
+
+    .job-interface.nh-interface-closing .job-container {
+        top: calc(100vh - 54px);
+        padding-left: 24px;
+        padding-right: 16px;
+    }
+
+}
+
+@keyframes papSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes nhSidebarDotPulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+    }
+
+    70% {
+        transform: scale(1.6);
+        opacity: 0;
+        box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+}
+
+
+
+
+
+.player-contract-interface,
+.pap-contract-interface {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10004;
+}
+
+.player-contract-interface .contract-paper-wrapper,
+.pap-contract-interface .pap-contract-paper-wrapper {
+    position: relative;
+    width: min(800px, 90vw);
+    max-height: 90vh;
+    padding: 16px;
+    box-sizing: border-box;
+}
+
+.player-contract-interface .contract-paper-wrapper::before,
+.pap-contract-interface .pap-contract-paper-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 6px;
+    bottom: 6px;
+    background: #e8e8e0;
+    border: 2px solid #c4a574;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+    z-index: 1;
+    border-radius: 2px;
+    transform: rotate(1.2deg);
+    pointer-events: none;
+}
+
+.player-contract-interface .contract-paper-wrapper::after,
+.pap-contract-interface .pap-contract-paper-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    background: #d8d8d0;
+    border: 2px solid #b4a574;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 0;
+    border-radius: 2px;
+    transform: rotate(-1.5deg);
+    pointer-events: none;
+}
+
+.player-contract-interface .contract-paper,
+.pap-contract-interface .pap-contract-paper {
+    background-color: #f5f5f0;
+    width: 100%;
+    height: 100%;
+    max-height: calc(90vh - 32px);
+    padding: 60px 80px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    border: 2px solid #d4a574;
+    position: relative;
+    overflow-y: overlay;
+    font-family: 'Times New Roman', serif;
+    color: #2c2c2c;
+    z-index: 2;
+}
+
+.player-contract-interface .contract-paper .contract-header,
+.pap-contract-interface .pap-contract-paper .contract-header {
+    text-align: center;
+    border-bottom: 3px double #2c2c2c;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.player-contract-interface .contract-paper .contract-header h1,
+.pap-contract-interface .pap-contract-paper .contract-header h1 {
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 0 0 10px 0;
+    color: #1a1a1a;
+}
+
+.player-contract-interface .contract-paper .contract-number,
+.pap-contract-interface .pap-contract-paper .contract-number {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+.player-contract-interface .contract-paper .contract-section,
+.pap-contract-interface .pap-contract-paper .contract-section {
+    margin-bottom: 30px;
+}
+
+.player-contract-interface .contract-paper .contract-section h3,
+.pap-contract-interface .pap-contract-paper .contract-section h3 {
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #2c2c2c;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.player-contract-interface .contract-paper .contract-parties,
+.pap-contract-interface .pap-contract-paper .contract-parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.player-contract-interface .contract-paper .contract-parties .party,
+.pap-contract-interface .pap-contract-paper .contract-parties .party {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid #d4a574;
+    border-radius: 4px;
+}
+
+.player-contract-interface .contract-paper .contract-parties .party strong,
+.pap-contract-interface .pap-contract-paper .contract-parties .party strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.player-contract-interface .contract-paper .contract-parties .party p,
+.pap-contract-interface .pap-contract-paper .contract-parties .party p {
+    margin: 0;
+    font-size: 14px;
+    min-height: 40px;
+    border-bottom: 1px solid #2c2c2c;
+    padding-bottom: 5px;
+}
+
+.player-contract-interface .contract-paper .contract-property p,
+.player-contract-interface .contract-paper .contract-conditions p,
+.pap-contract-interface .pap-contract-paper .contract-property p,
+.pap-contract-interface .pap-contract-paper .contract-conditions p {
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.player-contract-interface .contract-paper .contract-signature-section,
+.pap-contract-interface .pap-contract-paper .contract-signature-section {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px solid #2c2c2c;
+}
+
+.player-contract-interface .contract-paper .signature-line,
+.pap-contract-interface .pap-contract-paper .signature-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 60px;
+}
+
+.player-contract-interface .contract-paper .signature-line p,
+.pap-contract-interface .pap-contract-paper .signature-line p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.player-contract-interface .contract-paper .signature-box,
+.pap-contract-interface .pap-contract-paper .signature-box {
+    width: 200px;
+    height: 60px;
+    border: 1px solid #2c2c2c;
+    border-bottom: 2px solid #2c2c2c;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.pap-contract-interface .pap-contract-paper .signature-canvas {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.player-contract-interface .contract-paper .agent-signature,
+.pap-contract-interface .pap-contract-paper .agent-signature {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.player-contract-interface .contract-paper .signature-box.agent-signature,
+.pap-contract-interface .pap-contract-paper .signature-box.agent-signature {
+    overflow: visible;
+}
+
+.player-contract-interface .contract-paper .agent-signature .signature-img,
+.pap-contract-interface .pap-contract-paper .agent-signature .signature-img {
+    position: static;
+    width: auto;
+    height: 170%;
+    max-width: none;
+    max-height: none;
+    transform: none;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+}
+
+.player-contract-interface .contract-paper .player-signature .signature-canvas,
+.pap-contract-interface .pap-contract-paper .player-signature .signature-canvas {
+    position: relative;
+    z-index: 1;
+}
+
+.player-contract-interface .contract-paper .contract-footer,
+.pap-contract-interface .pap-contract-paper .contract-footer {
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 2px solid #2c2c2c;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+}
+
+.player-contract-interface .contract-paper .buttons-container,
+.pap-contract-interface .pap-contract-paper .buttons-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.player-contract-interface .contract-paper .contract-btn,
+.pap-contract-interface .pap-contract-paper .contract-btn {
+    padding: 15px 40px;
+    border: 2px solid #2c2c2c;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    font-family: 'Times New Roman', serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.player-contract-interface .contract-paper .contract-btn.sign-btn,
+.pap-contract-interface .pap-contract-paper .contract-btn.sign-btn {
+    background: #2c2c2c;
+    color: #f5f5f0;
+}
+
+.player-contract-interface .contract-paper .contract-btn.sign-btn:hover,
+.pap-contract-interface .pap-contract-paper .contract-btn.sign-btn:hover {
+    background: #1a1a1a;
+}
+
+.player-contract-interface .contract-paper .contract-btn.decline-btn,
+.pap-contract-interface .pap-contract-paper .contract-btn.decline-btn {
+    background: transparent;
+    color: #2c2c2c;
+}
+
+.player-contract-interface .contract-paper .contract-btn.decline-btn:hover,
+.pap-contract-interface .pap-contract-paper .contract-btn.decline-btn:hover {
+    background: #2c2c2c;
+    color: #f5f5f0;
+}
+
+.player-contract-interface .signature-clear-icon,
+.pap-contract-interface .signature-clear-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: transparent;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+    line-height: 1;
+    z-index: 2;
+}
+
+.player-contract-interface .signature-clear-icon:hover,
+.pap-contract-interface .signature-clear-btn:hover {
+    color: #666;
+}
+
+.player-contract-interface .signature-clear-icon {
+    display: none;
+}
+
+.player-contract-interface .signature-clear-icon.visible {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pap-contract-interface .signature-clear-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.pap-contract-interface .signature-clear-btn.visible {
+    display: inline-flex;
+}
+
+.player-contract-interface .signature-error-message,
+.pap-contract-interface .signature-error-message {
+    display: none;
+    margin: 0;
+    color: #b42318;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.player-contract-interface .signature-error-message.visible,
+.pap-contract-interface .signature-error-message.visible {
+    display: block;
+}
+
+@media (max-width: 900px) {
+
+    .nh-brand-header-block {
+        gap: 10px;
+    }
+
+    .nh-brand-logo {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+
+    .player-contract-interface .contract-paper,
+    .pap-contract-interface .pap-contract-paper {
+        padding: 30px 24px;
+    }
+
+    .player-contract-interface .contract-paper .contract-parties,
+    .pap-contract-interface .pap-contract-paper .contract-parties {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .player-contract-interface .contract-paper .signature-line,
+    .pap-contract-interface .pap-contract-paper .signature-line {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .player-contract-interface .contract-paper .signature-box,
+    .pap-contract-interface .pap-contract-paper .signature-box {
+        width: 100%;
+    }
+
+    .player-contract-interface .contract-paper .buttons-container,
+    .pap-contract-interface .pap-contract-paper .buttons-container {
+        width: 100%;
+        flex-direction: column;
+    }
+}
+
+.card,
+.config-card,
+.job-interface .config-card,
+.job-houses-sidebar,
+.job-houses-main,
+.job-contracts-main,
+.treasury-balance-card,
+.treasury-stat-card,
+.garage-vehicle-card,
+.pap-list-container,
+.wardrobe-content,
+.agency-modal-main-block {
+    border: var(--nh-panel-border);
+}
+
+.card,
+.config-card,
+.job-interface .config-card,
+.job-houses-sidebar,
+.job-houses-main,
+.job-contracts-main,
+.treasury-balance-card,
+.treasury-stat-card,
+.garage-vehicle-card,
+.pap-list-container,
+.wardrobe-content,
+.agency-modal-main-block,
+#tab-edit #houses-list-view .manage-list-main-card {
+    background: var(--nh-main-block-background);
+}
+
+body .info-item,
+body .interior-section,
+body .coords-group,
+body .shell-card,
+body #tab-shells .shell-card-info-grid .house-info-item,
+body .keys-row,
+body .setting-item,
+body .job-houses-main .house-info-item,
+body .pap-list .house-info-item,
+body .job-interface .house-info-item,
+body #tab-edit #houses-list-view .manage-list-main-card .house-card,
+body .treasury-withdraw-overlay-content,
+body .modal-detail-row:not(.pap-warning),
+body .house-images-container .no-images,
+body .pap-modal-description-block,
+body .house-image-item,
+body .unpaid-item,
+body .unpaid-card,
+body .lightbox-image,
+body .job-contracts-main .contract-drawer-panel-inner,
+body .job-contracts-main .contract-stats-kpi,
+body .job-contracts-main .contract-sheet-preview,
+body .job-contracts-main .contract-sheet-section,
+body .pap-list .pap-listing-description-block,
+body .pap-contract-info .pap-info-item,
+body .pap-listing-description,
+body .pap-info-row span,
+body .pap-modal-content.pap-form-modal .pap-property-info-box .pap-info-row span,
+body .agency-contract-house-row,
+body .agency-house-details-info .modal-detail-row:not(.pap-warning),
+body .agency-house-buy-summary-item,
+body .garage-stat-item,
+body .wardrobe-save-item,
+body .pap-chat-messages,
+body .pap-chat-bubble,
+body .pap-chat-input-shell,
+body #tab-create .setting-item,
+body #pap-management-view-contracts .pap-contract-info,
+body #pap-management-view-expired .pap-contract-info,
+body #pap-management-view-contracts .pap-contract-info .pap-info-item,
+body #pap-management-view-expired .pap-contract-info .pap-info-item,
+body #pap-tab-contracts #pap-offers-empty,
+body #pap-tab-contracts #pap-contracts-empty,
+body #pap-tab-contracts #pap-expired-empty,
+body #pap-tab-listings #pap-my-listings-empty,
+body #pap-tab-listings #pap-listings-empty {
+    background: var(--nh-subpanel-background);
+}
+
+body .job-contracts-main .contract-sheet-preview {
+    background: #e2e2e2;
+    color: #1f1f1f;
+    border: 1px solid rgba(31, 31, 31, 0.18);
+}
+
+body .job-contracts-main .contract-sheet-section {
+    background: #e2e2e2;
+    border: 1px solid rgba(31, 31, 31, 0.14);
+}
+
+body .job-houses-main .house-card,
+body .pap-list .house-card,
+body #tab-edit #houses-list-view .house-card,
+body #tab-edit #houses-list-view .manage-list-main-card .house-card,
+body #tab-edit .manage-house-item,
+body #tab-shells .shell-card,
+body .job-contracts-main .contract-list-item,
+body .pap-property-card,
+body .pap-listing-card,
+body .pap-contract-card,
+body .garage-vehicle-card,
+body .outfit-card {
+    background: var(--nh-tile-background);
+}
+
+body .house-card button:not(.gps-icon-btn),
+body .contract-card button:not(.gps-icon-btn),
+body .job-contracts-main .contract-list-item button:not(.gps-icon-btn),
+body .pap-property-card button:not(.gps-icon-btn),
+body .pap-listing-card button:not(.gps-icon-btn),
+body .pap-contract-card button:not(.gps-icon-btn),
+body .garage-vehicle-card button:not(.gps-icon-btn),
+body .shell-card button:not(.gps-icon-btn),
+body .outfit-card button:not(.gps-icon-btn),
+body .manage-house-item button:not(.gps-icon-btn) {
+    border: var(--nh-tile-button-border) !important;
+}
+
+body .job-houses-main .pap-contract-notice {
+    background: transparent !important;
+}
+
+body .house-card button:not(.gps-icon-btn):not(:hover),
+body .contract-card button:not(.gps-icon-btn):not(:hover),
+body .job-contracts-main .contract-list-item button:not(.gps-icon-btn):not(:hover),
+body .pap-property-card button:not(.gps-icon-btn):not(:hover),
+body .pap-listing-card button:not(.gps-icon-btn):not(:hover),
+body .pap-contract-card button:not(.gps-icon-btn):not(:hover),
+body .garage-vehicle-card button:not(.gps-icon-btn):not(:hover),
+body .shell-card button:not(.gps-icon-btn):not(:hover),
+body .outfit-card button:not(.gps-icon-btn):not(:hover),
+body .manage-house-item button:not(.gps-icon-btn):not(:hover),
+body .pap-list .house-card button:not(.gps-icon-btn):not(:hover) {
+    background: var(--nh-button-background) !important;
+}
+
+.card:hover,
+.config-card:hover,
+.job-interface .config-card:hover,
+.wardrobe-content.card:hover {
+    border-color: var(--nh-panel-border-color);
+}
+
+#tab-edit .manage-card-content {
+    border: none;
+}
+
+.info-item,
+.interior-section,
+.coords-group,
+#tab-shells .shell-card-info-grid .house-info-item,
+.keys-row,
+.setting-item,
+.house-card,
+.contract-card,
+.job-houses-main .house-info-item,
+.pap-list .house-info-item,
+.job-interface .house-info-item,
+.job-houses-main .pap-contract-notice,
+.treasury-withdraw-overlay-content,
+.modal-detail-row,
+.house-images-container .no-images,
+.pap-modal-description-block,
+.house-image-item,
+.unpaid-item,
+.unpaid-card,
+.lightbox-image,
+.job-contracts-main .contract-drawer-panel-inner,
+.job-contracts-main .contract-stats-kpi,
+.job-contracts-main .contract-sheet-preview,
+.job-contracts-main .contract-sheet-section,
+.pap-list .pap-listing-description-block,
+#pap-management-view-contracts .pap-contract-info,
+#pap-management-view-expired .pap-contract-info,
+.pap-contract-info .pap-info-item,
+.pap-listing-description,
+.pap-info-row span,
+.pap-modal-content.pap-form-modal .pap-property-info-box .pap-info-row span,
+.agency-contract-house-row,
+.agency-house-details-info .modal-detail-row:not(.pap-warning),
+.agency-house-buy-summary-item,
+.garage-stat-item,
+.wardrobe-save-item,
+.pap-chat-messages,
+.pap-chat-bubble,
+.pap-chat-input-shell {
+    border: var(--nh-subpanel-border);
+}
+
+.house-card,
+.contract-card {
+    border: var(--nh-card-border);
+}
+
+.job-houses-main .house-card,
+.pap-list .house-card,
+#tab-edit #houses-list-view .house-card,
+#tab-edit #manage-houses-list .house-card,
+#tab-edit .manage-house-item,
+#tab-shells .shell-card,
+.job-contracts-main .contract-list-item,
+.shell-card,
+.pap-property-card,
+.pap-listing-card,
+.pap-contract-card,
+.garage-vehicle-card,
+.outfit-card {
+    border: var(--nh-tile-border);
+}
+
+#pap-tab-contracts #pap-offers-empty,
+#pap-tab-contracts #pap-contracts-empty,
+#pap-tab-contracts #pap-expired-empty,
+#pap-tab-listings #pap-my-listings-empty,
+#pap-tab-listings #pap-listings-empty {
+    border: var(--nh-tile-border);
+}
+
+body .sidebar-item.active:hover,
+body .sidebar-menu .sidebar-item.active:hover,
+body .job-house-filter-btn.active:hover,
+body .wardrobe-nav-item.active:hover,
+body .tab-btn.active:hover,
+body .job-tab-btn.active:hover,
+body .pap-tab-btn.active:hover {
+    background: var(--nh-hover-background);
+    color: #fff;
+}
